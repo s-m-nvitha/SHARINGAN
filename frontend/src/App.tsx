@@ -45,6 +45,7 @@ export const App: React.FC = () => {
   const [comparePair, setComparePair] = useState<[string, string]>(['', ''])
   const [screening, setScreening] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [uploadNotice, setUploadNotice] = useState<string[] | null>(null)
 
   const syncSelections = (data: AppStatePayload) => {
     const rankable = data.candidates.filter((c) => c.rank !== null)
@@ -91,18 +92,21 @@ export const App: React.FC = () => {
   }
 
   const handleUploadFiles = async (fileList: FileList) => {
+    const files = Array.from(fileList)
     const encoded = await Promise.all(
-      Array.from(fileList).map(async (f) => ({
+      files.map(async (f) => ({
         name: f.name,
         content_base64: await fileToBase64(f),
       })),
     )
     await postJson('/api/resumes/upload', { files: encoded, replace: false })
+    setUploadNotice(files.map((f) => f.name))
   }
 
   const handleRunScreen = async () => {
     setScreening(true)
     try {
+      setUploadNotice(null)
       await postJson('/api/screen', {})
       setScreen('ranking')
     } finally {
@@ -150,6 +154,53 @@ export const App: React.FC = () => {
         {errorMsg && (
           <div className="info-banner" style={{ borderColor: 'var(--coral)', color: 'var(--coral)' }}>
             {errorMsg}
+          </div>
+        )}
+
+        {uploadNotice && uploadNotice.length > 0 && (screen === 'workspace' || screen === 'resumes') && (
+          <div
+            className="info-banner"
+            style={{
+              borderColor: 'rgba(245, 166, 35, 0.55)',
+              background: 'rgba(245, 166, 35, 0.08)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 14,
+              flexWrap: 'wrap',
+            }}
+          >
+            <div>
+              <strong style={{ color: 'var(--gold)' }}>
+                ✓ Successfully uploaded{' '}
+                {uploadNotice.length === 1 ? uploadNotice[0] : `${uploadNotice.length} resumes`}
+              </strong>{' '}
+              <span style={{ color: 'var(--text-muted)' }}>
+                — Ready to screen against {state.job_description.title}.
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button
+                className="btn btn-primary btn-sm"
+                disabled={screening}
+                onClick={handleRunScreen}
+              >
+                {screening ? 'Screening…' : 'Next: Screen & View Results →'}
+              </button>
+              {screen === 'workspace' && (
+                <button className="btn btn-sm" onClick={() => setScreen('resumes')}>
+                  View in Resumes
+                </button>
+              )}
+              <button
+                className="btn btn-sm"
+                style={{ padding: '4px 10px' }}
+                onClick={() => setUploadNotice(null)}
+                aria-label="Dismiss upload notice"
+              >
+                ×
+              </button>
+            </div>
           </div>
         )}
 

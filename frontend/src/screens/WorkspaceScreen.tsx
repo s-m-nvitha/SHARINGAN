@@ -292,7 +292,7 @@ export const WorkspaceScreen: React.FC<Props> = ({
             />
           </div>
 
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
             <button
               className="btn btn-primary btn-sm"
               disabled={screening || validFiles.length === 0}
@@ -304,6 +304,19 @@ export const WorkspaceScreen: React.FC<Props> = ({
               Manage resumes →
             </button>
           </div>
+
+          {staged_source === 'uploaded' && staged_files.length > 0 && (
+            <div style={{ marginTop: 12, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {staged_files.slice(0, 5).map((f) => (
+                <span key={f.name} className="pill-badge mono" style={{ fontSize: 11 }}>
+                  {f.name}
+                </span>
+              ))}
+              {staged_files.length > 5 && (
+                <span className="stat-label">+{staged_files.length - 5} more</span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>

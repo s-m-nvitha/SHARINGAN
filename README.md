@@ -117,6 +117,12 @@ SHARINGAN/
 
 ## 7. How to Run
 
+### One-Command Setup & Launch
+- **Windows:** Double-click `run.bat` or run `.\run.bat`
+- **macOS / Linux:** `chmod +x run.sh && ./run.sh`
+
+This automatically creates `.venv`, installs `requirements.txt`, builds `frontend/dist` if missing, starts `app.py`, and opens `http://127.0.0.1:8000`.
+
 ### Option A — Interactive Web Application
 ```bash
 python app.py

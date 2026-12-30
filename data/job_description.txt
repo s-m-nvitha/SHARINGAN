@@ -1,0 +1,23 @@
+Role: Junior ML Engineer
+
+We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.
+
+Required Skills:
+- Python
+- Machine Learning
+- Scikit-learn
+- PyTorch
+- SQL
+- Git
+
+Preferred Skills:
+- FastAPI
+- Docker
+- NLP
+- MLflow
+
+Experience:
+At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).
+
+Education:
+Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.

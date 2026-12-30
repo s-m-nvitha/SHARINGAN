@@ -1,0 +1,126 @@
+# Canonical skill taxonomy and known aliases for deterministic matching.
+# Format: canonical_name: [list of aliases/variants]
+# Note: Java and JavaScript are strictly separate skills.
+
+skills:
+  Python:
+    - python
+    - python3
+    - python 3
+    - python programming
+  PyTorch:
+    - pytorch
+    - torch
+  TensorFlow:
+    - tensorflow
+    - tf
+  Scikit-learn:
+    - scikit-learn
+    - sklearn
+    - scikit learn
+  Pandas:
+    - pandas
+  NumPy:
+    - numpy
+  SQL:
+    - sql
+    - postgresql
+    - postgres
+    - mysql
+    - sqlite
+  Machine Learning:
+    - machine learning
+    - ml
+    - supervised learning
+    - unsupervised learning
+  Deep Learning:
+    - deep learning
+    - neural networks
+    - neural network
+  NLP:
+    - nlp
+    - natural language processing
+    - text classification
+    - sentence transformers
+    - hugging face
+    - transformers
+  FastAPI:
+    - fastapi
+  REST APIs:
+    - rest api
+    - rest apis
+    - restful api
+    - restful apis
+    - rest api development
+    - api development
+  Git:
+    - git
+    - github
+    - gitlab
+  Docker:
+    - docker
+    - dockerfile
+    - docker compose
+  AWS:
+    - aws
+    - amazon web services
+    - s3
+    - ec2
+    - sagemaker
+  CI/CD:
+    - ci/cd
+    - github actions
+    - jenkins
+    - gitlab ci
+  Redis:
+    - redis
+  Java:
+    - java
+    - spring boot
+  JavaScript:
+    - javascript
+    - js
+    - typescript
+    - node.js
+    - nodejs
+  MLflow:
+    - mlflow
+  Data Preprocessing:
+    - data preprocessing
+    - feature engineering
+    - data cleaning
+  Model Evaluation:
+    - model evaluation
+    - cross-validation
+    - precision-recall
+    - roc-auc
+
+# Related skill pairs (non-equivalent transferable signals; 0 exact credit, flagged as Related)
+related_skills:
+  Docker:
+    - podman
+    - containerd
+    - kubernetes
+  AWS:
+    - azure
+    - gcp
+    - google cloud
+  PyTorch:
+    - tensorflow
+    - keras
+    - jax
+  TensorFlow:
+    - pytorch
+    - keras
+  REST APIs:
+    - graphql
+    - grpc
+  FastAPI:
+    - flask
+    - django
+  PostgreSQL:
+    - mongodb
+    - dynamodb
+  Scikit-learn:
+    - xgboost
+    - lightgbm

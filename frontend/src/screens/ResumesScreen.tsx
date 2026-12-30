@@ -22,10 +22,13 @@ export const ResumesScreen: React.FC<Props> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [drag, setDrag] = useState(false)
-  const { audit, candidates, staged_files } = state
+  const { audit, candidates, staged_files, staged_source, job_description } = state
 
   const screenedNames = new Set(candidates.map((c) => c.filename))
   const pendingStaged = staged_files.filter((f) => !screenedNames.has(f.name))
+  const validFiles = staged_files.filter((f) => f.valid !== false)
+  const invalidFiles = staged_files.filter((f) => f.valid === false)
+  const canScreen = Boolean(job_description.raw_text?.trim()) && validFiles.length > 0 && !screening
 
   return (
     <div>
@@ -33,19 +36,26 @@ export const ResumesScreen: React.FC<Props> = ({
         <div>
           <h1 className="page-title">Resume processing</h1>
           <p className="page-sub">
-            Run finished: {audit.ranked_count} of {audit.total_files} files scored ·{' '}
-            {audit.failed_count} stopped at Parse
+            {staged_files.length} staged ({staged_source === 'samples' ? 'sample dataset' : 'uploaded'})
+            {' · '}
+            {validFiles.length} valid
+            {invalidFiles.length > 0 ? ` · ${invalidFiles.length} invalid` : ''}
+            {' · '}
+            {audit.ranked_count} ranked
           </p>
         </div>
         <div className="header-actions">
+          <button className="btn" onClick={() => inputRef.current?.click()}>
+            Upload Resumes
+          </button>
+          <button className="btn btn-primary" disabled={!canScreen} onClick={onRunScreen}>
+            {screening ? 'Screening…' : 'Start Screening'}
+          </button>
           <button className="btn" onClick={onLoadSamples}>
-            Load 12 samples
+            Load Sample Resumes
           </button>
           <button className="btn" onClick={() => onNavigate('review')}>
-            Open review center
-          </button>
-          <button className="btn btn-primary" disabled={screening} onClick={onRunScreen}>
-            {screening ? 'Screening…' : 'Run screening'}
+            Review center
           </button>
           <button className="btn" onClick={() => onNavigate('ranking')}>
             View ranking →
@@ -92,10 +102,17 @@ export const ResumesScreen: React.FC<Props> = ({
         />
       </div>
 
+      {invalidFiles.length > 0 && (
+        <div className="info-banner" style={{ borderColor: 'var(--coral)', color: 'var(--coral)' }}>
+          {invalidFiles.length} file(s) failed validation:{' '}
+          {invalidFiles.map((f) => `${f.name} (${f.error})`).join(', ')}
+        </div>
+      )}
+
       {pendingStaged.length > 0 && (
         <div className="info-banner">
           {pendingStaged.length} newly uploaded file(s) staged and ready — click{' '}
-          <strong>Run screening</strong> to parse and score them.
+          <strong>Start Screening</strong> to parse and score them.
         </div>
       )}
 
@@ -132,9 +149,11 @@ export const ResumesScreen: React.FC<Props> = ({
                     ))}
                   </div>
                 </td>
-                <td style={{ color: 'var(--blue)', fontWeight: 500 }}>Staged</td>
+                <td style={{ color: f.valid === false ? 'var(--coral)' : 'var(--blue)', fontWeight: 500 }}>
+                  {f.valid === false ? 'Invalid' : `Staged (${f.ext || 'FILE'})`}
+                </td>
                 <td style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>
-                  Ready — click Run screening
+                  {f.error || 'Ready — click Start Screening'}
                 </td>
               </tr>
             ))}

@@ -28,10 +28,10 @@
       "score": {
         "required_skills": 50.0,
         "preferred_skills": 10.0,
-        "semantic_relevance": 10.99,
+        "semantic_relevance": 12.17,
         "experience": 10.0,
         "education": 5.0,
-        "total": 85.99,
+        "total": 87.17,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -40,8 +40,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.4239,
-          "avg_normalized_similarity": 0.4395,
+          "avg_raw_cosine_similarity": 0.4456,
+          "avg_normalized_similarity": 0.4867,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.25,
@@ -54,24 +54,24 @@
               "similarity": 0.729
             },
             {
+              "jd_passage": "preferred skills: NLP",
+              "resume_passage": "Developed a sentence-transformer NLP document classifier.",
+              "similarity": 0.5704
+            },
+            {
+              "jd_passage": "preferred skills: MLflow",
+              "resume_passage": "Junior ML Engineer with hands-on experience building supervised learning pipelines and APIs.",
+              "similarity": 0.551
+            },
+            {
               "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
               "resume_passage": "B.Tech in Computer Science and Engineering, 2024",
               "similarity": 0.5403
             },
             {
-              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
-              "resume_passage": "B.Tech in Computer Science and Engineering, 2024",
-              "similarity": 0.4188
-            },
-            {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
-              "similarity": 0.3688
-            },
-            {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "Developed a sentence-transformer NLP document classifier.",
-              "similarity": 0.3342
+              "jd_passage": "required skills: Git",
+              "resume_passage": "Collaborated using Git and GitHub Actions CI/CD.",
+              "similarity": 0.5251
             }
           ]
         }
@@ -322,7 +322,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.42"
+          "detail": "Mean best-passage cosine similarity: 0.45"
         },
         {
           "step": "6",
@@ -332,12 +332,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "50 + 10 + 10.99 + 10 + 5"
+          "detail": "50 + 10 + 12.17 + 10 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "85.99 is rank 1 of 10 scored"
+          "detail": "87.17 is rank 1 of 10 scored"
         },
         {
           "step": "9",
@@ -369,7 +369,7 @@
         },
         "details": {
           "avg_raw_cosine_similarity": 0.4198,
-          "avg_normalized_similarity": 0.4396,
+          "avg_normalized_similarity": 0.4395,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.25,
@@ -387,19 +387,19 @@
               "similarity": 0.4558
             },
             {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Implemented supervised learning models with sklearn and neural networks in torch.",
-              "similarity": 0.4498
+              "jd_passage": "preferred skills: MLflow",
+              "resume_passage": "Python, Git, FastAPI, MLflow",
+              "similarity": 0.4544
             },
             {
-              "jd_passage": "Machine Learning",
+              "jd_passage": "required skills: PyTorch",
               "resume_passage": "Implemented supervised learning models with sklearn and neural networks in torch.",
-              "similarity": 0.4304
+              "similarity": 0.4502
             },
             {
-              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
-              "resume_passage": "Bachelor of Engineering in Artificial Intelligence and Data Science",
-              "similarity": 0.3861
+              "jd_passage": "required skills: Git",
+              "resume_passage": "Python, Git, FastAPI, MLflow",
+              "similarity": 0.437
             }
           ]
         }
@@ -683,10 +683,10 @@
       "score": {
         "required_skills": 50.0,
         "preferred_skills": 2.5,
-        "semantic_relevance": 12.89,
+        "semantic_relevance": 13.28,
         "experience": 10.0,
         "education": 0.0,
-        "total": 75.39,
+        "total": 75.78,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -695,8 +695,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.4578,
-          "avg_normalized_similarity": 0.5157,
+          "avg_raw_cosine_similarity": 0.4655,
+          "avg_normalized_similarity": 0.531,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.5,
@@ -704,29 +704,29 @@
           "education_met": false,
           "top_semantic_matches": [
             {
-              "jd_passage": "Required Skills:",
-              "resume_passage": "Skill | Context",
-              "similarity": 0.6054
-            },
-            {
-              "jd_passage": "Preferred Skills:",
-              "resume_passage": "Skill | Context",
-              "similarity": 0.5782
-            },
-            {
               "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
               "resume_passage": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
               "similarity": 0.5593
             },
             {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
-              "similarity": 0.5039
+              "jd_passage": "preferred skills: MLflow",
+              "resume_passage": "Junior ML Developer, ByteWave (Jan 2024 - Jun 2025)",
+              "similarity": 0.5465
             },
             {
-              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
-              "resume_passage": "Junior ML Developer, ByteWave (Jan 2024 - Jun 2025)",
-              "similarity": 0.3794
+              "jd_passage": "preferred skills: NLP",
+              "resume_passage": "Skill | Context",
+              "similarity": 0.5325
+            },
+            {
+              "jd_passage": "required skills: Git",
+              "resume_passage": "SQL & Git | Daily production workflow",
+              "similarity": 0.5258
+            },
+            {
+              "jd_passage": "required skills: PyTorch",
+              "resume_passage": "Skill | Context",
+              "similarity": 0.5207
             }
           ]
         }
@@ -966,7 +966,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.46"
+          "detail": "Mean best-passage cosine similarity: 0.47"
         },
         {
           "step": "6",
@@ -976,12 +976,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "50 + 2.5 + 12.89 + 10 + 0"
+          "detail": "50 + 2.5 + 13.28 + 10 + 0"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "75.39 is rank 3 of 10 scored"
+          "detail": "75.78 is rank 3 of 10 scored"
         },
         {
           "step": "9",
@@ -1014,8 +1014,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.4038,
-          "avg_normalized_similarity": 0.4075,
+          "avg_raw_cosine_similarity": 0.4037,
+          "avg_normalized_similarity": 0.4074,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": null,
@@ -1028,24 +1028,24 @@
               "similarity": 0.5992
             },
             {
-              "jd_passage": "Scikit-learn",
+              "jd_passage": "required skills: Scikit-learn",
               "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
-              "similarity": 0.5503
+              "similarity": 0.5175
             },
             {
-              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "jd_passage": "required skills: Python",
               "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
-              "similarity": 0.4051
+              "similarity": 0.4813
             },
             {
-              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
-              "resume_passage": "B.Tech in Computer Science",
-              "similarity": 0.3616
+              "jd_passage": "required skills: Git",
+              "resume_passage": "Queried SQL databases and tracked code with Git.",
+              "similarity": 0.4652
             },
             {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
-              "similarity": 0.3199
+              "jd_passage": "preferred skills: NLP",
+              "resume_passage": "Sentiment analysis NLP notebook using PyTorch.",
+              "similarity": 0.4298
             }
           ]
         }
@@ -1326,10 +1326,10 @@
       "score": {
         "required_skills": 34.17,
         "preferred_skills": 0.0,
-        "semantic_relevance": 8.67,
+        "semantic_relevance": 9.22,
         "experience": 10.0,
         "education": 5.0,
-        "total": 57.84,
+        "total": 58.39,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -1338,8 +1338,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.3735,
-          "avg_normalized_similarity": 0.3469,
+          "avg_raw_cosine_similarity": 0.3845,
+          "avg_normalized_similarity": 0.3689,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.0,
@@ -1347,29 +1347,29 @@
           "education_met": true,
           "top_semantic_matches": [
             {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
-              "similarity": 0.5529
-            },
-            {
               "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
               "resume_passage": "B.Sc in Computer Science",
               "similarity": 0.5362
             },
             {
-              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
-              "resume_passage": "Software Intern, CloudGrid (Jan 2025 - Dec 2025)",
-              "similarity": 0.3661
-            },
-            {
-              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
-              "resume_passage": "B.Sc in Computer Science",
-              "similarity": 0.3467
-            },
-            {
-              "jd_passage": "Machine Learning",
+              "jd_passage": "required skills: Scikit-learn",
               "resume_passage": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
-              "similarity": 0.3323
+              "similarity": 0.518
+            },
+            {
+              "jd_passage": "preferred skills: Docker",
+              "resume_passage": "Containerised staging services with Podman.",
+              "similarity": 0.4821
+            },
+            {
+              "jd_passage": "required skills: Python",
+              "resume_passage": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+              "similarity": 0.4511
+            },
+            {
+              "jd_passage": "required skills: PyTorch",
+              "resume_passage": "Python, SQL, Git, PyTorch",
+              "similarity": 0.4335
             }
           ]
         }
@@ -1612,7 +1612,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.37"
+          "detail": "Mean best-passage cosine similarity: 0.38"
         },
         {
           "step": "6",
@@ -1622,12 +1622,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "34.17 + 0 + 8.67 + 10 + 5"
+          "detail": "34.17 + 0 + 9.22 + 10 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "57.84 is rank 5 of 10 scored"
+          "detail": "58.39 is rank 5 of 10 scored"
         },
         {
           "step": "9",
@@ -1646,10 +1646,10 @@
       "score": {
         "required_skills": 35.0,
         "preferred_skills": 7.0,
-        "semantic_relevance": 9.58,
+        "semantic_relevance": 9.65,
         "experience": 0.0,
         "education": 5.0,
-        "total": 56.58,
+        "total": 56.65,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -1658,8 +1658,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.3916,
-          "avg_normalized_similarity": 0.3833,
+          "avg_raw_cosine_similarity": 0.3929,
+          "avg_normalized_similarity": 0.3858,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": null,
@@ -1667,29 +1667,29 @@
           "education_met": true,
           "top_semantic_matches": [
             {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
-              "similarity": 0.4956
-            },
-            {
               "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
               "resume_passage": "B.Tech in Information Technology",
               "similarity": 0.4874
             },
             {
-              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "jd_passage": "preferred skills: MLflow",
               "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
-              "similarity": 0.4148
+              "similarity": 0.4834
             },
             {
-              "jd_passage": "Required Skills:",
-              "resume_passage": "Passionate fresher looking for opportunities.",
-              "similarity": 0.3513
+              "jd_passage": "required skills: Scikit-learn",
+              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+              "similarity": 0.457
             },
             {
-              "jd_passage": "Machine Learning",
+              "jd_passage": "required skills: Python",
               "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
-              "similarity": 0.3381
+              "similarity": 0.4448
+            },
+            {
+              "jd_passage": "preferred skills: Docker",
+              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+              "similarity": 0.4285
             }
           ]
         }
@@ -1943,12 +1943,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "35 + 7 + 9.58 + 0 + 5"
+          "detail": "35 + 7 + 9.65 + 0 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "56.58 is rank 6 of 10 scored"
+          "detail": "56.65 is rank 6 of 10 scored"
         },
         {
           "step": "9",
@@ -1967,10 +1967,10 @@
       "score": {
         "required_skills": 25.83,
         "preferred_skills": 0.0,
-        "semantic_relevance": 11.06,
+        "semantic_relevance": 10.59,
         "experience": 10.0,
         "education": 5.0,
-        "total": 51.89,
+        "total": 51.42,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -1979,8 +1979,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.4237,
-          "avg_normalized_similarity": 0.4426,
+          "avg_raw_cosine_similarity": 0.4132,
+          "avg_normalized_similarity": 0.4238,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.08,
@@ -1993,6 +1993,11 @@
               "similarity": 0.7169
             },
             {
+              "jd_passage": "required skills: Git",
+              "resume_passage": "Python, Machine Learning, SQL, Git",
+              "similarity": 0.5417
+            },
+            {
               "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
               "resume_passage": "Bachelor's degree in Data Science",
               "similarity": 0.4939
@@ -2003,14 +2008,9 @@
               "similarity": 0.481
             },
             {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "Trained image classifiers using TensorFlow and Keras.",
-              "similarity": 0.4338
-            },
-            {
-              "jd_passage": "Scikit-learn",
-              "resume_passage": "Trained image classifiers using TensorFlow and Keras.",
-              "similarity": 0.3591
+              "jd_passage": "required skills: Python",
+              "resume_passage": "Python, Machine Learning, SQL, Git",
+              "similarity": 0.4698
             }
           ]
         }
@@ -2251,7 +2251,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.42"
+          "detail": "Mean best-passage cosine similarity: 0.41"
         },
         {
           "step": "6",
@@ -2261,12 +2261,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "25.83 + 0 + 11.06 + 10 + 5"
+          "detail": "25.83 + 0 + 10.59 + 10 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "51.89 is rank 7 of 10 scored"
+          "detail": "51.42 is rank 7 of 10 scored"
         },
         {
           "step": "9",
@@ -2285,10 +2285,10 @@
       "score": {
         "required_skills": 20.0,
         "preferred_skills": 0.0,
-        "semantic_relevance": 8.25,
+        "semantic_relevance": 9.39,
         "experience": 10.0,
         "education": 5.0,
-        "total": 43.25,
+        "total": 44.39,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -2297,14 +2297,19 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.365,
-          "avg_normalized_similarity": 0.3299,
+          "avg_raw_cosine_similarity": 0.3878,
+          "avg_normalized_similarity": 0.3756,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": 1.08,
           "required_experience_years": 1.0,
           "education_met": true,
           "top_semantic_matches": [
+            {
+              "jd_passage": "preferred skills: Docker",
+              "resume_passage": "Note: No experience with Docker or PyTorch yet.",
+              "similarity": 0.6209
+            },
             {
               "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
               "resume_passage": "B.E. in Computer Science",
@@ -2316,19 +2321,14 @@
               "similarity": 0.4947
             },
             {
+              "jd_passage": "required skills: Git",
+              "resume_passage": "JavaScript, SQL, Git, Python",
+              "similarity": 0.4544
+            },
+            {
               "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
               "resume_passage": "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
               "similarity": 0.4123
-            },
-            {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "B.E. in Computer Science",
-              "similarity": 0.3167
-            },
-            {
-              "jd_passage": "Required Skills:",
-              "resume_passage": "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
-              "similarity": 0.2945
             }
           ]
         }
@@ -2569,7 +2569,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.36"
+          "detail": "Mean best-passage cosine similarity: 0.39"
         },
         {
           "step": "6",
@@ -2579,12 +2579,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "20 + 0 + 8.25 + 10 + 5"
+          "detail": "20 + 0 + 9.39 + 10 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "43.25 is rank 8 of 10 scored"
+          "detail": "44.39 is rank 8 of 10 scored"
         },
         {
           "step": "9",
@@ -2603,10 +2603,10 @@
       "score": {
         "required_skills": 23.33,
         "preferred_skills": 0.0,
-        "semantic_relevance": 8.79,
+        "semantic_relevance": 10.51,
         "experience": 0.0,
         "education": 5.0,
-        "total": 37.12,
+        "total": 38.84,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -2615,8 +2615,8 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.3757,
-          "avg_normalized_similarity": 0.3514,
+          "avg_raw_cosine_similarity": 0.4133,
+          "avg_normalized_similarity": 0.4205,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
           "documented_experience_years": null,
@@ -2624,14 +2624,19 @@
           "education_met": true,
           "top_semantic_matches": [
             {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "models",
-              "similarity": 0.5317
+              "jd_passage": "required skills: Git",
+              "resume_passage": "Git",
+              "similarity": 0.7288
             },
             {
-              "jd_passage": "Scikit-learn",
+              "jd_passage": "required skills: SQL",
+              "resume_passage": "SQL",
+              "similarity": 0.7113
+            },
+            {
+              "jd_passage": "required skills: Python",
               "resume_passage": "Python",
-              "similarity": 0.4557
+              "similarity": 0.6192
             },
             {
               "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
@@ -2639,14 +2644,9 @@
               "similarity": 0.4226
             },
             {
-              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
-              "resume_passage": "Intern",
-              "similarity": 0.3376
-            },
-            {
-              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
-              "resume_passage": "Intern",
-              "similarity": 0.3364
+              "jd_passage": "preferred skills: MLflow",
+              "resume_passage": "ML",
+              "similarity": 0.4199
             }
           ]
         }
@@ -2896,7 +2896,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.38"
+          "detail": "Mean best-passage cosine similarity: 0.41"
         },
         {
           "step": "6",
@@ -2906,12 +2906,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "23.33 + 0 + 8.79 + 0 + 5"
+          "detail": "23.33 + 0 + 10.51 + 0 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "37.12 is rank 9 of 10 scored"
+          "detail": "38.84 is rank 9 of 10 scored"
         },
         {
           "step": "9",
@@ -2933,10 +2933,10 @@
       "score": {
         "required_skills": 0.0,
         "preferred_skills": 0.0,
-        "semantic_relevance": 3.53,
-        "experience": 10.0,
+        "semantic_relevance": 2.15,
+        "experience": 0.0,
         "education": 5.0,
-        "total": 18.53,
+        "total": 7.15,
         "weights": {
           "required_skills": 50.0,
           "preferred_skills": 10.0,
@@ -2945,11 +2945,11 @@
           "education": 5.0
         },
         "details": {
-          "avg_raw_cosine_similarity": 0.2571,
-          "avg_normalized_similarity": 0.1414,
+          "avg_raw_cosine_similarity": 0.2102,
+          "avg_normalized_similarity": 0.086,
           "semantic_floor": 0.2,
           "semantic_span": 0.5,
-          "documented_experience_years": 2.0,
+          "documented_experience_years": 0.0,
           "required_experience_years": 1.0,
           "education_met": true,
           "top_semantic_matches": [
@@ -2969,14 +2969,14 @@
               "similarity": 0.2685
             },
             {
-              "jd_passage": "Required Skills:",
-              "resume_passage": "Coordinated with design teams for product launches.",
-              "similarity": 0.2032
+              "jd_passage": "required skills: SQL",
+              "resume_passage": "Bachelor of Business Administration",
+              "similarity": 0.2601
             },
             {
-              "jd_passage": "Machine Learning",
-              "resume_passage": "Digital Marketing Executive, BrandSpark (Jan 2023 - Dec 2024)",
-              "similarity": 0.198
+              "jd_passage": "required skills: Machine Learning",
+              "resume_passage": "Bachelor of Business Administration",
+              "similarity": 0.2073
             }
           ]
         }
@@ -3155,7 +3155,9 @@
       ],
       "extraction_status": "success",
       "char_count": 269,
-      "warnings": [],
+      "warnings": [
+        "Documented experience appears unrelated to the target technical requirements."
+      ],
       "error": null,
       "stopped_at": null,
       "pipeline_steps": {
@@ -3166,7 +3168,7 @@
         "score": "done",
         "rank": "done"
       },
-      "documented_experience_years": 2.0,
+      "documented_experience_years": 0.0,
       "education_found": [
         "Bachelor of Business Administration"
       ],
@@ -3194,7 +3196,7 @@
         {
           "step": "2",
           "title": "Text extracted",
-          "detail": "269 chars read with no warnings"
+          "detail": "269 chars read (1 warnings)"
         },
         {
           "step": "3",
@@ -3209,7 +3211,7 @@
         {
           "step": "5",
           "title": "Semantic similarity",
-          "detail": "Mean best-passage cosine similarity: 0.26"
+          "detail": "Mean best-passage cosine similarity: 0.21"
         },
         {
           "step": "6",
@@ -3219,12 +3221,12 @@
         {
           "step": "7",
           "title": "Component scores",
-          "detail": "0 + 0 + 3.53 + 10 + 5"
+          "detail": "0 + 0 + 2.15 + 0 + 5"
         },
         {
           "step": "8",
           "title": "Ranking",
-          "detail": "18.53 is rank 10 of 10 scored"
+          "detail": "7.15 is rank 10 of 10 scored"
         },
         {
           "step": "9",
@@ -3232,9 +3234,11 @@
           "detail": "Relevance score only; skill credit does not measure depth. Human review required."
         }
       ],
-      "needs_review": false,
+      "needs_review": true,
       "reviewed": false,
-      "review_reasons": []
+      "review_reasons": [
+        "Documented experience appears unrelated to the target technical requirements."
+      ]
     },
     {
       "candidate_id": "C-011",

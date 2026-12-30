@@ -11,7 +11,7 @@ import pytest
 
 from sharingan.embeddings import EmbeddingEngine
 from sharingan.exporter import export_csv, export_json
-from sharingan.extractor import extract_experience_years, segment_sections
+from sharingan.extractor import extract_education, extract_experience_years, segment_sections
 from sharingan.jd_library import JDLibrary
 from sharingan.jd_processor import load_skills_taxonomy, process_job_description
 from sharingan.matcher import is_negated_mention
@@ -245,4 +245,49 @@ def test_jd_library_multi_jd_workflow_and_isolation(tmp_path: Path, shared_engin
     assert lib.entries["jd_sample_pydev"]["run_count"] == 1
     # Rankings/scores differ across the two JDs
     assert res1["candidates"][0].score.total != res2["candidates"][0].score.total
+
+
+def test_jd_semantic_passages_keep_short_skills_and_skip_headings() -> None:
+    skills_tax, _ = load_skills_taxonomy(SKILLS_PATH)
+    jd = process_job_description(
+        "Role: ML Intern\nRequired Skills:\n- Python\n- SQL\nPreferred Skills:\n- Docker\n",
+        skills_tax,
+    )
+    low_passages = [p.lower() for p in jd.semantic_passages]
+    assert "required skills" not in low_passages
+    assert "preferred skills" not in low_passages
+    assert any("python" in p for p in low_passages)
+    assert any("sql" in p for p in low_passages)
+    assert any("docker" in p for p in low_passages)
+
+
+def test_overlapping_experience_and_unrelated_employment() -> None:
+    # Overlapping internships: Jan-Jun 2024 (6m) + Mar-Aug 2024 (6m) -> merged 8 months (~0.67 yrs)
+    sec_overlap = segment_sections(
+        "EXPERIENCE\n"
+        "ML Intern, Lab A (Jan 2024 - Jun 2024)\n"
+        "- Built Python models.\n"
+        "Data Intern, Lab B (Mar 2024 - Aug 2024)\n"
+        "- Built SQL pipelines.\n"
+    )
+    years, _ = extract_experience_years(sec_overlap, jd_skills={"Python", "SQL"})
+    assert years is not None and 0.6 <= years <= 0.75
+
+    # Unrelated non-technical employment must receive 0.0 relevant experience
+    sec_unrelated = segment_sections(
+        "EXPERIENCE\n"
+        "Digital Marketing Executive, BrandSpark (Jan 2023 - Dec 2024)\n"
+        "- Managed social media campaigns and SEO content.\n"
+    )
+    rel_years, warnings = extract_experience_years(sec_unrelated, jd_skills={"Python", "PyTorch"})
+    assert rel_years == 0.0
+    assert any("unrelated" in w.lower() for w in warnings)
+
+
+def test_education_no_false_positives_on_be_or_ms() -> None:
+    text = "SUMMARY\nThe pipeline should be fast and respond in 5 ms.\nSKILLS\nPython, SQL\n"
+    sec = segment_sections(text)
+    edu, _ = extract_education(sec, text)
+    assert edu == []
+
 

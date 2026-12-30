@@ -101,7 +101,7 @@ SHARINGAN/
    pip install -r requirements.txt
    ```
 
-3. **(Optional) Rebuild the frontend** (pre-built `frontend/dist` or build with Node 18+):
+3. **Build the frontend** (requires Node.js 18+; `app.py` also attempts an automatic `npm install && npm run build` on first run if `frontend/dist` is missing):
    ```bash
    cd frontend
    npm install
@@ -135,16 +135,16 @@ This screens all resumes in `data/sample_resumes/`, prints the ranked table alon
 
 | Rank | ID | Total | Required (50) | Preferred (10) | Semantic (25) | Exp (10) | Edu (5) | TF-IDF | Status |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | `C-001` | 85.99 | 50.0 | 10.0 | 11.0 | 10.0 | 5.0 | 0.2772 | `success` |
+| 1 | `C-001` | 87.17 | 50.0 | 10.0 | 12.2 | 10.0 | 5.0 | 0.2772 | `success` |
 | 2 | `C-002` | 76.99 | 45.0 | 6.0 | 11.0 | 10.0 | 5.0 | 0.2160 | `success` |
-| 3 | `C-008` | 75.39 | 50.0 | 2.5 | 12.9 | 10.0 | 0.0 | 0.1748 | `success` |
+| 3 | `C-008` | 75.78 | 50.0 | 2.5 | 13.3 | 10.0 | 0.0 | 0.1748 | `success` |
 | 4 | `C-007` | 59.36 | 41.7 | 2.5 | 10.2 | 0.0 | 5.0 | 0.1545 | `success` (missing dates) |
-| 5 | `C-003` | 57.84 | 34.2 | 0.0 | 8.7 | 10.0 | 5.0 | 0.1814 | `success` |
-| 6 | `C-004` | 56.58 | 35.0 | 7.0 | 9.6 | 0.0 | 5.0 | 0.2072 | `success` (keyword-stuffed) |
-| 7 | `C-006` | 51.89 | 25.8 | 0.0 | 11.1 | 10.0 | 5.0 | 0.2418 | `success` |
-| 8 | `C-005` | 43.25 | 20.0 | 0.0 | 8.2 | 10.0 | 5.0 | 0.1673 | `success` (negated Docker/PyTorch) |
-| 9 | `C-010` | 37.12 | 23.3 | 0.0 | 8.8 | 0.0 | 5.0 | 0.1222 | `partial` (fragmented layout) |
-| 10 | `C-009` | 18.53 | 0.0 | 0.0 | 3.5 | 10.0 | 5.0 | 0.0448 | `success` |
+| 5 | `C-003` | 58.39 | 34.2 | 0.0 | 9.2 | 10.0 | 5.0 | 0.1814 | `success` |
+| 6 | `C-004` | 56.65 | 35.0 | 7.0 | 9.7 | 0.0 | 5.0 | 0.2072 | `success` (keyword-stuffed) |
+| 7 | `C-006` | 51.42 | 25.8 | 0.0 | 10.6 | 10.0 | 5.0 | 0.2418 | `success` |
+| 8 | `C-005` | 44.39 | 20.0 | 0.0 | 9.4 | 10.0 | 5.0 | 0.1673 | `success` (negated Docker/PyTorch) |
+| 9 | `C-010` | 38.84 | 23.3 | 0.0 | 10.5 | 0.0 | 5.0 | 0.1222 | `partial` (fragmented layout) |
+| 10 | `C-009` | 7.15 | 0.0 | 0.0 | 2.1 | 0.0 | 5.0 | 0.0448 | `success` (unrelated marketing) |
 | - | `C-011` | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0000 | `failed` (scanned PDF) |
 | - | `C-012` | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0000 | `failed` (corrupted DOCX) |
 
@@ -152,8 +152,9 @@ Notice how the **TF-IDF baseline** ranks the keyword-stuffed `C-004` (`0.2072`) 
 
 ---
 
-## 9. NLP Model Choice & Tradeoffs
+## 9. NLP Model Choice, LLM Role & Tradeoffs
 
+- **Is an LLM used?** **No external LLM or paid API key is required.** SHARINGAN intentionally uses a local sentence-embedding model (`sentence-transformers/all-MiniLM-L6-v2`) paired with deterministic Python extraction, negation checks, and transparent scoring—avoiding LLM hallucinations, latency, and API key barriers for evaluators.
 - **Why `all-MiniLM-L6-v2`?** Fast, lightweight (384-d), runs locally without API keys, and captures sentence-level semantic similarity across paraphrased project descriptions.
 - **Why passage-level instead of full-resume embeddings?** `all-MiniLM-L6-v2` truncates inputs at 256 word pieces; embedding individual resume passages preserves evidence from every section and allows exact passage attribution.
 - **Why not rely on embeddings alone?** Embeddings cannot reliably distinguish `Java` vs `JavaScript`, `Podman` vs `Docker`, or `"No experience with Docker"` vs `"Docker experience"`. Deterministic matching + negation checks handle qualification proof, while embeddings provide semantic context.

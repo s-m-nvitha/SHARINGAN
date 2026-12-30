@@ -173,12 +173,33 @@ def process_job_description(
             )
         )
 
-    # Semantic passages: meaningful sentences/lines from the JD
-    semantic_passages = [
-        ln.lstrip("-•* ").strip()
-        for ln in lines
-        if len(ln.strip()) >= 12 and not ln.lower().startswith("role:")
-    ]
+    # Semantic passages: keep meaningful requirements & short skills, skip bare section headings
+    heading_tokens = {
+        "required skills",
+        "preferred skills",
+        "good to have",
+        "nice to have",
+        "requirements",
+        "qualifications",
+        "experience",
+        "education",
+    }
+    semantic_passages: list[str] = []
+    cur_section = "requirement"
+    for ln in lines:
+        low = ln.lower().rstrip(":").strip()
+        if ln.lower().startswith("role:"):
+            continue
+        if low in heading_tokens:
+            cur_section = low
+            continue
+        cleaned = ln.lstrip("-•* ").strip()
+        if not cleaned:
+            continue
+        if len(cleaned.split()) <= 3:
+            semantic_passages.append(f"{cur_section}: {cleaned}")
+        else:
+            semantic_passages.append(cleaned)
     if not semantic_passages:
         semantic_passages = [raw_text.strip()]
 

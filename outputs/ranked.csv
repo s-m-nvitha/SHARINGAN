@@ -1,13 +1,13 @@
 rank,candidate_id,filename,total,required,preferred,semantic,experience,education,extraction_status,review_flag,summary
-1,C-001,resume_C-001.pdf,85.99,50.0,10.0,10.99,10.0,5.0,success,False,"Demonstrated Machine Learning, Scikit-learn, PyTorch."
+1,C-001,resume_C-001.pdf,87.17,50.0,10.0,12.17,10.0,5.0,success,False,"Demonstrated Machine Learning, Scikit-learn, PyTorch."
 2,C-002,resume_C-002.docx,76.99,45.0,6.0,10.99,10.0,5.0,success,False,"Demonstrated Machine Learning, Scikit-learn, PyTorch. Python, Git listed only."
-3,C-008,resume_C-008.docx,75.39,50.0,2.5,12.89,10.0,0.0,success,True,"Demonstrated Machine Learning, Scikit-learn, PyTorch."
+3,C-008,resume_C-008.docx,75.78,50.0,2.5,13.28,10.0,0.0,success,True,"Demonstrated Machine Learning, Scikit-learn, PyTorch."
 4,C-007,resume_C-007.txt,59.36,41.67,2.5,10.19,0.0,5.0,success,True,"Demonstrated Scikit-learn, PyTorch, Python. Missing Machine Learning."
-5,C-003,resume_C-003.pdf,57.84,34.17,0.0,8.67,10.0,5.0,success,False,"Demonstrated Scikit-learn, Python. PyTorch, SQL listed only. Missing Machine Learning."
-6,C-004,resume_C-004.txt,56.58,35.0,7.0,9.58,0.0,5.0,success,False,"Machine Learning, Scikit-learn listed only."
-7,C-006,resume_C-006.docx,51.89,25.83,0.0,11.06,10.0,5.0,success,False,"Demonstrated Machine Learning. Python, SQL listed only. TensorFlow (related to PyTorch). Missing Scikit-learn."
-8,C-005,resume_C-005.txt,43.25,20.0,0.0,8.25,10.0,5.0,success,False,"Demonstrated SQL. Python, Git listed only. Missing Machine Learning, Scikit-learn."
-9,C-010,resume_C-010.pdf,37.12,23.33,0.0,8.79,0.0,5.0,partial,True,"Missing Scikit-learn, PyTorch. Layout warning: human review advised."
-10,C-009,resume_C-009.txt,18.53,0.0,0.0,3.53,10.0,5.0,success,False,"Missing Machine Learning, Scikit-learn."
+5,C-003,resume_C-003.pdf,58.39,34.17,0.0,9.22,10.0,5.0,success,False,"Demonstrated Scikit-learn, Python. PyTorch, SQL listed only. Missing Machine Learning."
+6,C-004,resume_C-004.txt,56.65,35.0,7.0,9.65,0.0,5.0,success,False,"Machine Learning, Scikit-learn listed only."
+7,C-006,resume_C-006.docx,51.42,25.83,0.0,10.59,10.0,5.0,success,False,"Demonstrated Machine Learning. Python, SQL listed only. TensorFlow (related to PyTorch). Missing Scikit-learn."
+8,C-005,resume_C-005.txt,44.39,20.0,0.0,9.39,10.0,5.0,success,False,"Demonstrated SQL. Python, Git listed only. Missing Machine Learning, Scikit-learn."
+9,C-010,resume_C-010.pdf,38.84,23.33,0.0,10.51,0.0,5.0,partial,True,"Missing Scikit-learn, PyTorch. Layout warning: human review advised."
+10,C-009,resume_C-009.txt,7.15,0.0,0.0,2.15,0.0,5.0,success,True,"Missing Machine Learning, Scikit-learn."
 UNRANKED,C-011,resume_C-011.pdf,0.0,0.0,0.0,0.0,0.0,0.0,failed,True,Not scored: Scanned image: no selectable text
 UNRANKED,C-012,resume_C-012.docx,0.0,0.0,0.0,0.0,0.0,0.0,failed,True,Not scored: Damaged or invalid DOCX package: Package not found at 'data\sample_resumes\resume_C-012.docx'

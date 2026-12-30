@@ -171,12 +171,21 @@ export interface AuditReport {
   parsed_cleanly_files: string[]
 }
 
+export interface StagedFileEntry {
+  name: string
+  size: number
+  ext?: string
+  valid?: boolean
+  error?: string | null
+}
+
 export interface AppStatePayload {
   active_jd_id: string
   active_run_id: string | null
   jd_library: JDLibraryEntry[]
   job_description: JobDescription
-  staged_files: Array<{ name: string; size: number }>
+  staged_source?: 'samples' | 'uploaded' | 'none'
+  staged_files: StagedFileEntry[]
   candidates: CandidateResult[]
   heatmap: HeatmapData
   audit: AuditReport

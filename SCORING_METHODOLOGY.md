@@ -60,7 +60,8 @@ When the job description specifies a minimum duration $Y_{\text{req}}$ (e.g., `1
 
 $$\text{Experience Score} = \min\left(\frac{Y_{\text{doc}}}{Y_{\text{req}}},\ 1.0\right) \times 10$$
 
-- Documented durations are calculated strictly from explicit date ranges (e.g., `Jan 2025 - Mar 2026`) or explicit duration statements (`6 months internship`).
+- Documented durations are calculated strictly from explicit date ranges (e.g., `Jan 2025 - Mar 2026`) or explicit duration statements (`6 months internship`), with overlapping date intervals merged so concurrent roles are not double-counted.
+- Experience blocks are checked for relevance to the target job's technical domain so unrelated non-technical roles do not receive full technical experience credit.
 - Missing dates are **never invented**; if dates are missing, $Y_{\text{doc}}$ is `None`, Experience scores `0`, and the candidate is flagged for human review.
 
 ---
@@ -80,18 +81,18 @@ $$\text{Experience Score} = \min\left(\frac{Y_{\text{doc}}}{Y_{\text{req}}},\ 1.
 1. **`C-001` (Strong demonstrated resume):**
    - All 6 required skills demonstrated ($6/6 \times 50 = 50.0$)
    - All 4 preferred skills demonstrated ($4/4 \times 10 = 10.0$)
-   - Semantic relevance: `11.0 / 25`
+   - Semantic relevance: `12.17 / 25`
    - Experience: 1.25 yrs $\ge$ 1.0 yr $\rightarrow$ `10.0 / 10`
    - Education: B.Tech CS $\rightarrow$ `5.0 / 5`
-   - **Total:** `50.0 + 10.0 + 11.0 + 10.0 + 5.0 = 86.0` (rounded `85.99`)
+   - **Total:** `50.0 + 10.0 + 12.17 + 10.0 + 5.0 = 87.17`
 
 2. **`C-004` (Keyword-stuffed resume — skills listed only, no experience):**
    - 6 required skills listed only ($0.7 \times 50 = 35.0$)
    - 4 preferred skills listed only ($0.7 \times 10 = 7.0$)
-   - Semantic relevance: `9.6 / 25`
+   - Semantic relevance: `9.65 / 25`
    - Experience: none documented $\rightarrow$ `0.0 / 10`
    - Education: B.Tech IT $\rightarrow$ `5.0 / 5`
-   - **Total:** `35.0 + 7.0 + 9.6 + 0.0 + 5.0 = 56.6` (ranked well below demonstrated candidates)
+   - **Total:** `35.0 + 7.0 + 9.65 + 0.0 + 5.0 = 56.65` (ranked well below demonstrated candidates)
 
 ---
 

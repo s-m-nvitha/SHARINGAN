@@ -59,7 +59,8 @@ def run_screening(
             continue
 
         redacted = redact_personal_info(doc.text, doc.candidate_id)
-        profile = extract_profile(doc, redacted)
+        jd_skill_set = set(jd.required_skills + jd.preferred_skills)
+        profile = extract_profile(doc, redacted, jd_skills=jd_skill_set)
         evidence, semantic_matches, extracted_skills = match_candidate(
             doc, profile, jd, skills_tax, related_tax, engine
         )

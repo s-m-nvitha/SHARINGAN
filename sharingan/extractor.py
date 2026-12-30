@@ -51,10 +51,16 @@ EXPLICIT_DURATION_RE = re.compile(
 )
 
 DEGREE_LINE_RE = re.compile(
-    r"\b(bachelor(?:'s)?|b\.?\s*tech|b\.?\s*e\.?|b\.?\s*sc\.?|b\.?\s*s\.?|"
-    r"master(?:'s)?|m\.?\s*tech|m\.?\s*e\.?|m\.?\s*sc\.?|m\.?\s*s\.?|m\.?\s*c\.?\s*a\.?|ph\.?\s*d\.?)\b",
-    re.IGNORECASE,
+    r"(?i:\b(?:bachelor(?:'s)?|master(?:'s)?|b\.?\s*tech|m\.?\s*tech|b\.?\s*sc\.?|m\.?\s*sc\.?|m\.?\s*c\.?\s*a\.?|ph\.?\s*d\.?)\b)"
+    r"|\b(?:B\.E\.?|B\.S\.?|M\.E\.?|M\.S\.?)\b",
 )
+
+TECH_RELEVANCE_TOKENS = {
+    "python", "ml", "machine learning", "deep learning", "ai", "data science", "data engineer",
+    "data analyst", "software", "backend", "developer", "engineer", "scientist", "research",
+    "intern", "pytorch", "tensorflow", "scikit", "sklearn", "sql", "api", "fastapi", "flask",
+    "docker", "git", "nlp", "llm", "cloud", "aws", "model", "pipeline", "etl",
+}
 
 
 @dataclass
@@ -122,10 +128,38 @@ def build_passages(sections: dict[str, list[str]], source_file: str) -> list[Pas
     return passages
 
 
-def extract_experience_years(sections: dict[str, list[str]]) -> tuple[float | None, list[str]]:
-    """Calculate documented relevant experience years from date ranges or explicit durations.
+def _merge_month_intervals(intervals: list[tuple[int, int]]) -> int:
+    """Merge overlapping [start_ym, end_ym] month intervals and return unique months."""
+    if not intervals:
+        return 0
+    sorted_iv = sorted(intervals)
+    merged: list[tuple[int, int]] = [sorted_iv[0]]
+    for start, end in sorted_iv[1:]:
+        prev_s, prev_e = merged[-1]
+        if start <= prev_e + 1:
+            merged[-1] = (prev_s, max(prev_e, end))
+        else:
+            merged.append((start, end))
+    return sum((e - s + 1) for s, e in merged)
 
-    Never invents missing dates. Returns (years_or_None, warnings).
+
+def _is_relevant_experience_block(block_lines: list[str], jd_skills: set[str] | None = None) -> bool:
+    """Check whether an experience block has technical/domain relevance to the target role."""
+    joined = " ".join(block_lines).lower()
+    if jd_skills:
+        for skill in jd_skills:
+            if re.search(r"(?<![A-Za-z0-9_+#])" + re.escape(skill.lower()) + r"(?![A-Za-z0-9_+#])", joined):
+                return True
+    return any(re.search(r"\b" + re.escape(tok) + r"\b", joined) for tok in TECH_RELEVANCE_TOKENS)
+
+
+def extract_experience_years(
+    sections: dict[str, list[str]],
+    jd_skills: set[str] | None = None,
+) -> tuple[float | None, list[str]]:
+    """Calculate documented relevant experience years, merging overlapping date ranges.
+
+    Never invents missing dates and filters out clearly unrelated non-technical roles.
     """
     warnings: list[str] = []
     exp_lines = sections.get("experience", []) + sections.get("internships", [])
@@ -133,46 +167,73 @@ def extract_experience_years(sections: dict[str, list[str]]) -> tuple[float | No
         return None, warnings
 
     today = dt.date.today()
-    total_months = 0.0
+    today_ym = today.year * 12 + (today.month - 1)
+    intervals: list[tuple[int, int]] = []
+    explicit_months = 0.0
     found_any_date = False
+    relevant_found = False
 
+    # Group lines by role/date header so each role's relevance is checked with its bullets
+    blocks: list[list[str]] = []
     for line in exp_lines:
-        for m in DATE_RANGE_RE.finditer(line):
-            found_any_date = True
-            y1 = int(m.group("y1"))
-            m1_str = (m.group("m1") or "jan").lower()
-            m1 = MONTH_MAP.get(m1_str, 1)
-            start = dt.date(y1, m1, 1)
+        if DATE_RANGE_RE.search(line) or not blocks:
+            blocks.append([line])
+        else:
+            blocks[-1].append(line)
 
-            present_val = (m.group("present") or "").lower()
-            if any(tok in present_val for tok in ("present", "current", "now", "till", "ongoing")):
-                end = today
-            else:
-                y2 = int(m.group("y2"))
-                m2_str = (m.group("m2") or "dec").lower()
-                m2 = MONTH_MAP.get(m2_str, 12)
-                end = dt.date(y2, m2, 28)
+    for block in blocks:
+        block_has_date = False
+        is_rel = _is_relevant_experience_block(block, jd_skills)
+        for line in block:
+            for m in DATE_RANGE_RE.finditer(line):
+                found_any_date = True
+                block_has_date = True
+                if not is_rel:
+                    continue
+                relevant_found = True
+                y1 = int(m.group("y1"))
+                m1 = MONTH_MAP.get((m.group("m1") or "jan").lower(), 1)
+                start_ym = y1 * 12 + (m1 - 1)
 
-            if end >= start:
-                months = (end.year - start.year) * 12 + (end.month - start.month) + 1
-                total_months += max(1, min(months, 240))
+                present_val = (m.group("present") or "").lower()
+                if any(tok in present_val for tok in ("present", "current", "now", "till", "ongoing")):
+                    end_ym = today_ym
+                else:
+                    y2 = int(m.group("y2"))
+                    m2 = MONTH_MAP.get((m.group("m2") or "dec").lower(), 12)
+                    end_ym = y2 * 12 + (m2 - 1)
+
+                if end_ym >= start_ym:
+                    end_ym = min(end_ym, start_ym + 240)
+                    intervals.append((start_ym, end_ym))
+
+        if not block_has_date and is_rel:
+            for m in EXPLICIT_DURATION_RE.finditer(" ".join(block)):
+                found_any_date = True
+                relevant_found = True
+                val = float(m.group(1))
+                unit = m.group(2).lower()
+                explicit_months += val if unit.startswith("m") else val * 12.0
 
     if not found_any_date:
-        # Check explicit durations like "6 months internship" or "1.5 years experience"
         exp_text = "\n".join(exp_lines + sections.get("summary", []))
-        for m in EXPLICIT_DURATION_RE.finditer(exp_text):
-            val = float(m.group(1))
-            unit = m.group(2).lower()
-            if unit.startswith("m"):
-                total_months += val
-            else:
-                total_months += val * 12.0
-            found_any_date = True
+        if _is_relevant_experience_block([exp_text], jd_skills):
+            for m in EXPLICIT_DURATION_RE.finditer(exp_text):
+                val = float(m.group(1))
+                unit = m.group(2).lower()
+                explicit_months += val if unit.startswith("m") else val * 12.0
+                found_any_date = True
+                relevant_found = True
 
     if not found_any_date:
         warnings.append("Experience section found, but employment dates or durations are missing.")
         return None, warnings
 
+    if not relevant_found:
+        warnings.append("Documented experience appears unrelated to the target technical requirements.")
+        return 0.0, warnings
+
+    total_months = _merge_month_intervals(intervals) + explicit_months
     return round(total_months / 12.0, 2), warnings
 
 
@@ -193,7 +254,11 @@ def extract_education(sections: dict[str, list[str]], full_text: str) -> tuple[l
     return found, warnings
 
 
-def extract_profile(doc: ParsedDocument, redacted_text: str) -> ExtractedProfile:
+def extract_profile(
+    doc: ParsedDocument,
+    redacted_text: str,
+    jd_skills: set[str] | None = None,
+) -> ExtractedProfile:
     """Run structured extraction on a parsed, redacted resume."""
     if doc.status == "failed" or not redacted_text.strip():
         doc.pipeline_steps["extract"] = "failed"
@@ -201,7 +266,7 @@ def extract_profile(doc: ParsedDocument, redacted_text: str) -> ExtractedProfile
 
     sections = segment_sections(redacted_text)
     passages = build_passages(sections, doc.filename)
-    exp_years, exp_warnings = extract_experience_years(sections)
+    exp_years, exp_warnings = extract_experience_years(sections, jd_skills=jd_skills)
     edu_found, edu_warnings = extract_education(sections, redacted_text)
 
     warnings = list(doc.warnings) + exp_warnings + edu_warnings

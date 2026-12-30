@@ -6,6 +6,8 @@ import base64
 import json
 import mimetypes
 import os
+import shutil
+import subprocess
 import tempfile
 import threading
 import webbrowser
@@ -62,6 +64,7 @@ class AppState:
             if SAMPLE_RESUMES_DIR.exists()
             else []
         )
+        self.staged_source: str = "samples" if self.staged_files else "none"
         self.last_result: dict[str, Any] | None = None
         self.active_run_id: str | None = None
         self._init_active_run()
@@ -121,15 +124,28 @@ class AppState:
                     "needs_review_items": [],
                     "parsed_cleanly_files": [],
                 }
+            staged_entries = []
+            for p in self.staged_files:
+                size = p.stat().st_size if p.exists() else 0
+                ext = p.suffix.lower()
+                valid = p.exists() and ext in {".pdf", ".docx", ".txt"} and size > 0
+                err = None
+                if not p.exists():
+                    err = "File missing"
+                elif ext not in {".pdf", ".docx", ".txt"}:
+                    err = f"Unsupported format ({ext or 'none'})"
+                elif size == 0:
+                    err = "Empty file (0 bytes)"
+                staged_entries.append(
+                    {"name": p.name, "size": size, "ext": ext.lstrip(".").upper(), "valid": valid, "error": err}
+                )
             return {
                 "active_jd_id": self.library.active_jd_id,
                 "active_run_id": self.active_run_id,
                 "jd_library": self.library.list_summaries(),
                 "job_description": self.jd.to_dict(),
-                "staged_files": [
-                    {"name": p.name, "size": p.stat().st_size if p.exists() else 0}
-                    for p in self.staged_files
-                ],
+                "staged_source": self.staged_source,
+                "staged_files": staged_entries,
                 "candidates": candidates_data,
                 "heatmap": heatmap,
                 "audit": audit,
@@ -320,7 +336,14 @@ class SharinganHandler(BaseHTTPRequestHandler):
             self._send_bytes(target.read_bytes(), ctype or "application/octet-stream")
             return
 
-        self._send_json({"status": "SHARINGAN API running. Build frontend/dist to serve UI."})
+        setup_html = (
+            "<html><body style='background:#0b0b0d;color:#f3f2ee;font-family:sans-serif;padding:40px;'>"
+            "<h1>SHARINGAN API is running</h1>"
+            "<p>Frontend bundle (<code>frontend/dist</code>) was not found.</p>"
+            "<pre>cd frontend\nnpm install\nnpm run build</pre>"
+            "<p>Then refresh this page.</p></body></html>"
+        ).encode("utf-8")
+        self._send_bytes(setup_html, "text/html; charset=utf-8")
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
@@ -487,19 +510,21 @@ class SharinganHandler(BaseHTTPRequestHandler):
             files = body.get("files", [])
             replace_existing = body.get("replace", False)
             UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-            if replace_existing:
-                for old in UPLOAD_DIR.iterdir():
-                    if old.is_file():
-                        old.unlink()
-            saved: list[Path] = []
-            for f in files:
-                name = Path(f["name"]).name
-                content = base64.b64decode(f["content_base64"])
-                dest = UPLOAD_DIR / name
-                dest.write_bytes(content)
-                saved.append(dest)
             with STATE.lock:
-                if replace_existing:
+                # Never mix recruiter-uploaded resumes with demonstration sample resumes
+                should_replace = replace_existing or STATE.staged_source == "samples"
+                if should_replace:
+                    for old in UPLOAD_DIR.iterdir():
+                        if old.is_file():
+                            old.unlink()
+                saved: list[Path] = []
+                for f in files:
+                    name = Path(f["name"]).name
+                    content = base64.b64decode(f["content_base64"])
+                    dest = UPLOAD_DIR / name
+                    dest.write_bytes(content)
+                    saved.append(dest)
+                if should_replace:
                     STATE.staged_files = saved
                 else:
                     existing_names = {p.name for p in STATE.staged_files}
@@ -507,12 +532,14 @@ class SharinganHandler(BaseHTTPRequestHandler):
                         if s.name in existing_names:
                             STATE.staged_files = [p for p in STATE.staged_files if p.name != s.name]
                         STATE.staged_files.append(s)
+                STATE.staged_source = "uploaded" if STATE.staged_files else "none"
             self._send_json(STATE.serialize_state())
             return
 
         if path == "/api/resumes/load-samples":
             with STATE.lock:
                 STATE.staged_files = sorted(p for p in SAMPLE_RESUMES_DIR.iterdir() if p.is_file())
+                STATE.staged_source = "samples" if STATE.staged_files else "none"
             self._send_json(STATE.serialize_state())
             return
 
@@ -544,7 +571,26 @@ class SharinganHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "Unknown endpoint"}, HTTPStatus.NOT_FOUND)
 
 
+def _ensure_frontend_dist() -> None:
+    """Auto-build frontend/dist on a fresh clone when npm is available."""
+    if (FRONTEND_DIST / "index.html").is_file():
+        return
+    frontend_dir = ROOT_DIR / "frontend"
+    npm_exe = shutil.which("npm")
+    if not (frontend_dir / "package.json").is_file() or not npm_exe:
+        print("Warning: frontend/dist missing and npm not found. Build manually: cd frontend && npm install && npm run build")
+        return
+    print("Building frontend/dist for first run...")
+    try:
+        if not (frontend_dir / "node_modules").exists():
+            subprocess.run([npm_exe, "install"], cwd=str(frontend_dir), check=True)
+        subprocess.run([npm_exe, "run", "build"], cwd=str(frontend_dir), check=True)
+    except Exception as exc:
+        print(f"Frontend auto-build failed: {exc}")
+
+
 def main() -> None:
+    _ensure_frontend_dist()
     port = int(os.getenv("SHARINGAN_PORT", "8000"))
     server = ThreadingHTTPServer(("127.0.0.1", port), SharinganHandler)
     url = f"http://127.0.0.1:{port}"

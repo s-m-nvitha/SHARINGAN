@@ -1,0 +1,206 @@
+"""Comprehensive automated tests for SHARINGAN's parsing, matching, scoring, ranking, and exports."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from sharingan.embeddings import EmbeddingEngine
+from sharingan.exporter import export_csv, export_json
+from sharingan.extractor import extract_experience_years, segment_sections
+from sharingan.jd_processor import load_skills_taxonomy, process_job_description
+from sharingan.matcher import is_negated_mention
+from sharingan.parser import parse_resume
+from sharingan.pipeline import run_screening
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+SKILLS_PATH = DATA_DIR / "skills.yaml"
+JD_PATH = DATA_DIR / "job_description.txt"
+RESUMES_DIR = DATA_DIR / "sample_resumes"
+
+
+@pytest.fixture(scope="module")
+def shared_engine() -> EmbeddingEngine:
+    return EmbeddingEngine()
+
+
+def test_onnx_or_st_backend_and_384d_embeddings(shared_engine: EmbeddingEngine) -> None:
+    vecs = shared_engine.encode(
+        [
+            "Experience developing REST APIs.",
+            "Built backend services using FastAPI.",
+        ]
+    )
+    assert shared_engine.backend_name in ("onnxruntime", "sentence_transformers")
+    assert vecs.shape == (2, 384)
+    norms = np.linalg.norm(vecs, axis=1)
+    assert np.allclose(norms, 1.0, atol=1e-4)
+    # Paraphrased backend/API sentences should have higher similarity than unrelated marketing text
+    unrelated = shared_engine.encode(["Managed social media marketing and SEO campaigns."])
+    sim_related = float(vecs[0] @ vecs[1])
+    sim_unrelated = float(vecs[0] @ unrelated[0])
+    assert sim_related > sim_unrelated
+
+
+def test_parse_pdf_docx_txt_and_failures(tmp_path: Path) -> None:
+    pdf_doc = parse_resume(RESUMES_DIR / "resume_C-001.pdf")
+    assert pdf_doc.status == "success"
+    assert pdf_doc.char_count > 100
+
+    docx_doc = parse_resume(RESUMES_DIR / "resume_C-008.docx")
+    assert docx_doc.status == "success"
+    assert "FastAPI" in docx_doc.text  # extracted from DOCX table
+
+    txt_doc = parse_resume(RESUMES_DIR / "resume_C-004.txt")
+    assert txt_doc.status == "success"
+
+    scanned = parse_resume(RESUMES_DIR / "resume_C-011.pdf")
+    assert scanned.status == "failed"
+    assert scanned.stopped_at == "Parse"
+    assert scanned.needs_review is True
+
+    corrupted = parse_resume(RESUMES_DIR / "resume_C-012.docx")
+    assert corrupted.status == "failed"
+    assert corrupted.stopped_at == "Parse"
+
+    bad_ext = tmp_path / "resume.xyz"
+    bad_ext.write_text("hello world", encoding="utf-8")
+    unsupported = parse_resume(bad_ext)
+    assert unsupported.status == "failed"
+
+
+def test_java_vs_javascript_distinction() -> None:
+    skills_tax, _ = load_skills_taxonomy(SKILLS_PATH)
+    jd = process_job_description("Required Skills:\n- Java\n", skills_tax)
+    assert "Java" in jd.required_skills
+    assert "JavaScript" not in jd.required_skills
+
+
+def test_negation_handling() -> None:
+    assert is_negated_mention("Note: No experience with Docker or PyTorch yet.", "Docker") is True
+    assert is_negated_mention("Note: No experience with Docker or PyTorch yet.", "PyTorch") is True
+    assert is_negated_mention("Built inference endpoints with Docker containers.", "Docker") is False
+
+
+def test_experience_dates_and_missing_dates() -> None:
+    sec_with_dates = segment_sections("EXPERIENCE\nIntern, Lab (Jan 2024 - Dec 2024)\nBuilt models.")
+    years, warnings = extract_experience_years(sec_with_dates)
+    assert years is not None and years >= 0.9
+    assert not warnings
+
+    sec_no_dates = segment_sections("EXPERIENCE\nData Analyst, RetailMetrics\nBuilt models.")
+    years_missing, warnings_missing = extract_experience_years(sec_no_dates)
+    assert years_missing is None
+    assert len(warnings_missing) == 1
+
+
+def test_paraphrased_related_negated_and_keyword_stuffing(shared_engine: EmbeddingEngine) -> None:
+    jd_text = JD_PATH.read_text(encoding="utf-8")
+    resume_paths = sorted(p for p in RESUMES_DIR.iterdir() if p.is_file())
+    result = run_screening(jd_text, resume_paths, SKILLS_PATH, embedding_engine=shared_engine)
+    by_id = {c.candidate_id: c for c in result["candidates"]}
+
+    # C-002: paraphrased skills (sklearn, torch, PostgreSQL, Hugging Face transformers)
+    ev_c002 = {e.requirement: e for e in by_id["C-002"].evidence}
+    assert ev_c002["Scikit-learn"].status == "demonstrated"
+    assert ev_c002["PyTorch"].status == "demonstrated"
+    assert ev_c002["SQL"].status == "demonstrated"
+    assert ev_c002["NLP"].status == "demonstrated"
+
+    # C-003: Podman is related to Docker (0 exact credit)
+    ev_c003 = {e.requirement: e for e in by_id["C-003"].evidence}
+    assert ev_c003["Docker"].status == "related"
+    assert ev_c003["Docker"].earned_points == 0.0
+
+    # C-006: TensorFlow is related to PyTorch (0 exact credit)
+    ev_c006 = {e.requirement: e for e in by_id["C-006"].evidence}
+    assert ev_c006["PyTorch"].status == "related"
+    assert ev_c006["PyTorch"].earned_points == 0.0
+
+    # C-005: Negated Docker & PyTorch must be not_found
+    ev_c005 = {e.requirement: e for e in by_id["C-005"].evidence}
+    assert ev_c005["Docker"].status == "not_found"
+    assert ev_c005["PyTorch"].status == "not_found"
+
+    # C-004 (keyword-stuffed) must not outrank demonstrated candidates
+    assert by_id["C-001"].score.total > by_id["C-004"].score.total
+    assert by_id["C-002"].score.total > by_id["C-004"].score.total
+    assert by_id["C-008"].score.total > by_id["C-004"].score.total
+    assert by_id["C-004"].score.experience == 0.0
+
+
+def test_end_to_end_scoring_evidence_grounding_and_exports(tmp_path: Path, shared_engine: EmbeddingEngine) -> None:
+    jd_text = JD_PATH.read_text(encoding="utf-8")
+    resume_paths = sorted(p for p in RESUMES_DIR.iterdir() if p.is_file())
+    assert len(resume_paths) >= 12
+
+    result = run_screening(
+        jd_text=jd_text,
+        resume_paths=resume_paths,
+        skills_yaml_path=SKILLS_PATH,
+        embedding_engine=shared_engine,
+    )
+    candidates = result["candidates"]
+    jd = result["job_description"]
+
+    ranked = [c for c in candidates if c.rank is not None]
+    unranked = [c for c in candidates if c.rank is None]
+    assert len(ranked) == 10
+    assert len(unranked) == 2
+
+    for c in ranked:
+        s = c.score
+        component_sum = round(
+            s.required_skills + s.preferred_skills + s.semantic_relevance + s.experience + s.education,
+            2,
+        )
+        assert abs(component_sum - s.total) < 0.05
+
+        # Per-skill earned_points sum matches component totals
+        req_pts = sum(e.earned_points for e in c.evidence if e.category == "required")
+        pref_pts = sum(e.earned_points for e in c.evidence if e.category == "preferred")
+        assert abs(req_pts - s.required_skills) < 0.15
+        assert abs(pref_pts - s.preferred_skills) < 0.15
+
+        # Every matched evidence excerpt genuinely exists in the candidate's redacted resume text
+        for ev in c.evidence:
+            if ev.status in ("demonstrated", "listed", "related"):
+                assert ev.evidence in c.redacted_text
+
+    csv_file = export_csv(candidates, tmp_path / "ranked.csv")
+    json_file = export_json(candidates, jd, tmp_path / "ranked.json")
+
+    df = pd.read_csv(csv_file)
+    payload = json.loads(json_file.read_text(encoding="utf-8"))
+    assert len(df) == len(payload["candidates"]) == len(candidates)
+
+    for row, cand_json in zip(df.to_dict(orient="records"), payload["candidates"]):
+        assert row["candidate_id"] == cand_json["candidate_id"]
+        assert abs(float(row["total"]) - float(cand_json["score"]["total"])) < 0.01
+
+
+def test_name_swap_invariance(tmp_path: Path, shared_engine: EmbeddingEngine) -> None:
+    jd_text = JD_PATH.read_text(encoding="utf-8")
+    body = """
+SUMMARY
+Junior ML Engineer with Python and PyTorch experience.
+EXPERIENCE
+ML Intern, Acme AI (Jan 2024 - Feb 2025)
+- Built Scikit-learn and PyTorch models in Python.
+- Queried SQL databases and used Git.
+EDUCATION
+B.Tech in Computer Science
+"""
+    r1 = tmp_path / "cand_a.txt"
+    r2 = tmp_path / "cand_b.txt"
+    r1.write_text("Aarav Sharma\naarav@example.com\n+91-9876543210\n" + body, encoding="utf-8")
+    r2.write_text("Zoya Khan\nzoya@example.org\n+91-9123456789\n" + body, encoding="utf-8")
+
+    res = run_screening(jd_text, [r1, r2], SKILLS_PATH, embedding_engine=shared_engine)
+    scores = [c.score.total for c in res["candidates"]]
+    assert scores[0] == scores[1]

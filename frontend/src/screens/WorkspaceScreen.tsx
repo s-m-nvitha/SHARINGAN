@@ -30,6 +30,50 @@ export const WorkspaceScreen: React.FC<Props> = ({
   const topCandidate = ranked[0]
   const { audit, job_description: jd, staged_files, staged_source, jd_library } = state
 
+  const dormantCandidate = {
+    candidate_id: 'PENDING',
+    filename: '',
+    rank: null,
+    score: {
+      required_skills: 0,
+      preferred_skills: 0,
+      semantic_relevance: 0,
+      experience: 0,
+      education: 0,
+      total: 0,
+      weights: {
+        required_skills: 50,
+        preferred_skills: 10,
+        semantic_relevance: 25,
+        experience: 10,
+        education: 5,
+      },
+      details: {
+        avg_raw_cosine_similarity: 0,
+        avg_normalized_similarity: 0,
+        documented_experience_years: null,
+        required_experience_years: jd.required_experience_years,
+        education_met: false,
+        top_semantic_matches: [],
+      },
+    },
+    evidence: [],
+    extraction_status: 'success' as const,
+    char_count: 0,
+    warnings: [],
+    pipeline_steps: {},
+    documented_experience_years: null,
+    education_found: [],
+    extracted_skills: [],
+    sections: {},
+    explanation_summary: '',
+    screening_trace: [],
+    needs_review: false,
+    reviewed: false,
+    review_reasons: [],
+  }
+  const flowerCandidate = topCandidate || dormantCandidate
+
   const validFiles = staged_files.filter((f) => f.valid !== false)
   const screenedNames = new Set(state.candidates.map((c) => c.filename))
   const hasUnscreenedUploads = staged_files.some((f) => !screenedNames.has(f.name))
@@ -131,79 +175,68 @@ export const WorkspaceScreen: React.FC<Props> = ({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          {topCandidate ? (
-            <>
-              <SharinganBloom
-                candidate={topCandidate}
-                jd={jd}
-                size={300}
-                showLabels
-                selectedPetalId={selectedPetal?.id || null}
-                onSelectPetal={(p) => setSelectedPetal(p)}
-              />
-              <div
-                style={{
-                  fontSize: 12,
-                  color: 'var(--text-muted)',
-                  marginTop: 4,
-                  textAlign: 'center',
-                }}
-              >
+          <SharinganBloom
+            candidate={flowerCandidate}
+            jd={jd}
+            size={300}
+            showLabels
+            selectedPetalId={selectedPetal?.id || null}
+            onSelectPetal={(p) => topCandidate && setSelectedPetal(p)}
+          />
+          <div
+            style={{
+              fontSize: 12,
+              color: 'var(--text-muted)',
+              marginTop: 4,
+              textAlign: 'center',
+            }}
+          >
+            {topCandidate ? (
+              <>
                 {isSampleMode ? 'Sample top match: ' : 'Top match: '}
                 <strong>{topCandidate.candidate_id}</strong> · {topCandidate.score.total}/100 · click
                 any petal
-              </div>
-              <button
-                type="button"
-                className="btn btn-sm"
-                style={{
-                  marginTop: 6,
-                  padding: '2px 10px',
-                  fontSize: 11.5,
-                  borderColor: 'transparent',
-                  background: 'transparent',
-                  color: 'var(--gold)',
-                }}
-                onClick={() => setShowPetalGuide((v) => !v)}
-              >
-                {showPetalGuide ? 'Hide 7-petal guide ▴' : 'How the 7 petals work ▾'}
-              </button>
-              {showPetalGuide && (
-                <div
-                  className="card"
-                  style={{
-                    marginTop: 8,
-                    padding: '10px 14px',
-                    fontSize: 12,
-                    color: 'var(--text-muted)',
-                    maxWidth: 360,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  Each petal illuminates based on actual resume evidence across{' '}
-                  <strong style={{ color: 'var(--text)' }}>
-                    Required Skills, Preferred Skills, Experience, Education, Projects, Tools &
-                    Technologies, and Semantic Relevance
-                  </strong>
-                  . Dark petals indicate evidence not found in the resume.
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="card" style={{ textAlign: 'center', padding: '42px 28px', maxWidth: 320 }}>
-              <div className="serif" style={{ fontSize: 22, marginBottom: 6 }}>
-                Ready to bloom
-              </div>
-              <div className="stat-label" style={{ marginBottom: 14 }}>
-                No screening run for <strong>{jd.title}</strong> yet.
-              </div>
-              <button
-                className="btn btn-primary btn-sm"
-                disabled={screening || validFiles.length === 0}
-                onClick={onRunScreen}
-              >
-                {screening ? 'Screening…' : `Screen ${validFiles.length} resumes →`}
-              </button>
+              </>
+            ) : (
+              <>
+                Ready to bloom for <strong>{jd.title}</strong> · click{' '}
+                <strong>Next: Screen &amp; View Results</strong>
+              </>
+            )}
+          </div>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{
+              marginTop: 6,
+              padding: '2px 10px',
+              fontSize: 11.5,
+              borderColor: 'transparent',
+              background: 'transparent',
+              color: 'var(--gold)',
+            }}
+            onClick={() => setShowPetalGuide((v) => !v)}
+          >
+            {showPetalGuide ? 'Hide 7-petal guide ▴' : 'How the 7 petals work ▾'}
+          </button>
+          {showPetalGuide && (
+            <div
+              className="card"
+              style={{
+                marginTop: 8,
+                padding: '10px 14px',
+                fontSize: 12,
+                color: 'var(--text-muted)',
+                maxWidth: 360,
+                lineHeight: 1.5,
+              }}
+            >
+              Each petal illuminates based on actual resume evidence across{' '}
+              <strong style={{ color: 'var(--text)' }}>
+                Required Skills, Preferred Skills, Experience, Education, Projects, Tools &amp;
+                Technologies, and Semantic Relevance
+              </strong>
+              . Dark petals indicate evidence not found in the resume.
             </div>
           )}
         </div>

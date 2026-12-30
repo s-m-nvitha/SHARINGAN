@@ -39,11 +39,43 @@ MONTH_MAP = {
     "dec": 12, "december": 12,
 }
 
+_MONTH = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
+    r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?"
+)
+_YEAR = r"(?:(?:19|20)\d{2}|['’]\d{2})"
+_DASH = r"\s*(?:-|–|—|\bto\b)\s*"
+
+# Accepts "Jan 2024", "Aug. 2024", "Jan '24", "01/2024", "2024" and "Jan - Jun 2024".
 DATE_RANGE_RE = re.compile(
-    r"(?P<m1>[A-Za-z]{3,9})?\s*(?P<y1>20\d{2}|19\d{2})\s*(?:-|–|—|to)\s*"
-    r"(?P<present>present|current|now|till\s*date|ongoing|(?P<m2>[A-Za-z]{3,9})?\s*(?P<y2>20\d{2}|19\d{2}))",
+    rf"(?:\b(?P<m1>{_MONTH})\s*|\b(?P<n1>0?[1-9]|1[0-2])/)?(?P<y1>{_YEAR})?"
+    rf"{_DASH}"
+    rf"(?P<present>present|current|now|till\s*date|ongoing|"
+    rf"(?:\b(?P<m2>{_MONTH})\s*|\b(?P<n2>0?[1-9]|1[0-2])/)?(?P<y2>{_YEAR}))",
     re.IGNORECASE,
 )
+
+
+def _year(token: str) -> int:
+    return 2000 + int(token[1:]) if token[0] in "'’" else int(token)
+
+
+def _month(name: str | None, number: str | None, default: int) -> int:
+    if number:
+        return int(number)
+    if name:
+        return MONTH_MAP.get(name.lower().rstrip("."), default)
+    return default
+
+
+def _date_ranges(line: str) -> list[re.Match]:
+    """Matches with a usable start: a year, or a month that borrows the end year."""
+    out = []
+    for m in DATE_RANGE_RE.finditer(line):
+        if m.group("y1") or ((m.group("m1") or m.group("n1")) and m.group("y2")):
+            out.append(m)
+    return out
+
 
 EXPLICIT_DURATION_RE = re.compile(
     r"(\d+(?:\.\d+)?)\s*\+?\s*(years?|yrs?|months?|mos?)\s+(?:of\s+)?(?:experience|internship|work)?",
@@ -51,15 +83,18 @@ EXPLICIT_DURATION_RE = re.compile(
 )
 
 DEGREE_LINE_RE = re.compile(
-    r"(?i:\b(?:bachelor(?:'s)?|master(?:'s)?|b\.?\s*tech|m\.?\s*tech|b\.?\s*sc\.?|m\.?\s*sc\.?|m\.?\s*c\.?\s*a\.?|ph\.?\s*d\.?)\b)"
-    r"|\b(?:B\.E\.?|B\.S\.?|M\.E\.?|M\.S\.?)\b",
+    r"(?i:\b(?:bachelor(?:'s)?|master(?:'s)?|b\.?\s*tech|m\.?\s*tech|b\.?\s*sc|m\.?\s*sc|m\.?\s*c\.?\s*a|ph\.?\s*d)\b)"
+    r"|(?i:\b(?:b\.\s*e|b\.\s*s|m\.\s*e|m\.\s*s)\.)"
+    r"|\b(?:B\.E|B\.S|M\.E|M\.S)\b"
+    r"|\b(?:BE|BS|MS|ME)\b(?=\s*(?:\(|,?\s+in\s+[A-Z]))",
 )
 
 TECH_RELEVANCE_TOKENS = {
-    "python", "ml", "machine learning", "deep learning", "ai", "data science", "data engineer",
-    "data analyst", "software", "backend", "developer", "engineer", "scientist", "research",
-    "intern", "pytorch", "tensorflow", "scikit", "sklearn", "sql", "api", "fastapi", "flask",
-    "docker", "git", "nlp", "llm", "cloud", "aws", "model", "pipeline", "etl",
+    "python", "ml", "machine learning", "deep learning", "data science", "data scientist",
+    "data engineer", "data analyst", "software engineer", "software developer", "backend",
+    "developer", "pytorch", "tensorflow", "scikit-learn", "sklearn", "sql", "postgresql",
+    "fastapi", "flask", "docker", "nlp", "llm", "etl", "built models", "trained models",
+    "predictive model", "model training",
 }
 
 
@@ -176,8 +211,17 @@ def extract_experience_years(
     # Group lines by role/date header so each role's relevance is checked with its bullets
     blocks: list[list[str]] = []
     for line in exp_lines:
-        if DATE_RANGE_RE.search(line) or not blocks:
+        if not blocks:
             blocks.append([line])
+        elif _date_ranges(line):
+            previous = blocks[-1]
+            title_above = (
+                len(previous) > 1
+                and not previous[-1].startswith(("-", "•", "*"))
+                and not previous[-1].endswith(".")
+                and not line.startswith(("-", "•", "*"))
+            )
+            blocks.append([previous.pop(), line] if title_above else [line])
         else:
             blocks[-1].append(line)
 
@@ -185,23 +229,21 @@ def extract_experience_years(
         block_has_date = False
         is_rel = _is_relevant_experience_block(block, jd_skills)
         for line in block:
-            for m in DATE_RANGE_RE.finditer(line):
+            for m in _date_ranges(line):
                 found_any_date = True
                 block_has_date = True
                 if not is_rel:
                     continue
                 relevant_found = True
-                y1 = int(m.group("y1"))
-                m1 = MONTH_MAP.get((m.group("m1") or "jan").lower(), 1)
-                start_ym = y1 * 12 + (m1 - 1)
+                y2 = _year(m.group("y2")) if m.group("y2") else None
+                y1 = _year(m.group("y1")) if m.group("y1") else y2
+                start_ym = y1 * 12 + (_month(m.group("m1"), m.group("n1"), 1) - 1)
 
-                present_val = (m.group("present") or "").lower()
-                if any(tok in present_val for tok in ("present", "current", "now", "till", "ongoing")):
+                if y2 is None:
                     end_ym = today_ym
                 else:
-                    y2 = int(m.group("y2"))
-                    m2 = MONTH_MAP.get((m.group("m2") or "dec").lower(), 12)
-                    end_ym = y2 * 12 + (m2 - 1)
+                    end_ym = y2 * 12 + (_month(m.group("m2"), m.group("n2"), 12) - 1)
+                    end_ym = min(end_ym, today_ym)
 
                 if end_ym >= start_ym:
                     end_ym = min(end_ym, start_ym + 240)

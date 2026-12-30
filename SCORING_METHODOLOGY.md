@@ -61,7 +61,9 @@ When the job description specifies a minimum duration $Y_{\text{req}}$ (e.g., `1
 $$\text{Experience Score} = \min\left(\frac{Y_{\text{doc}}}{Y_{\text{req}}},\ 1.0\right) \times 10$$
 
 - Documented durations are calculated strictly from explicit date ranges (e.g., `Jan 2025 - Mar 2026`) or explicit duration statements (`6 months internship`), with overlapping date intervals merged so concurrent roles are not double-counted.
-- Experience blocks are checked for relevance to the target job's technical domain so unrelated non-technical roles do not receive full technical experience credit.
+- Accepted date forms: `Jan 2025`, `Jan. 2025`, `Jan '25`, `01/2025`, `2025`, `Jan - Jun 2025`, and `Present`.
+- A role counts only if its title or bullets name a JD skill or a technical term (`TECH_RELEVANCE_TOKENS` in `sharingan/extractor.py`); otherwise it contributes nothing. This is a keyword heuristic for technical roles, not a judgement of how relevant the work was.
+- Projects outside the Experience and Internships sections add no duration.
 - Missing dates are **never invented**; if dates are missing, $Y_{\text{doc}}$ is `None`, Experience scores `0`, and the candidate is flagged for human review.
 
 ---
@@ -96,7 +98,35 @@ $$\text{Experience Score} = \min\left(\frac{Y_{\text{doc}}}{Y_{\text{req}}},\ 1.
 
 ---
 
-## 7. Known Limitations
+## 7. Matching Methods
+
+| Method | Where | Affects the score? |
+|---|---|---|
+| Keyword and alias matching with negation checks | `matcher.py` | Yes: required and preferred skills |
+| Sentence-embedding cosine similarity | `embeddings.py` | Yes: semantic relevance only |
+| TF-IDF cosine similarity | `evaluate.py` | No: printed as a baseline for comparison |
+
+Each skill result quotes the resume passage it came from. Similarity alone never grants skill credit.
+
+---
+
+## 8. Seven-Petal Visualisation
+
+The petals are views of the evidence, not extra score components.
+
+| Petal | Derived from |
+|---|---|
+| Required, Preferred, Experience, Education, Semantic | The matching score component divided by its weight |
+| Projects | Share of JD skills shown in experience, internship or project passages |
+| Tools & Technologies | Average evidence credit of the tool-type JD skills |
+
+---
+
+## 9. Known Limitations and Bias
+
+- **English and template bias:** unusual wording, headings or layouts can be missed.
+- **Technical-role bias:** the experience filter and skill list suit software and data roles.
+- **Redaction is partial:** names elsewhere in the text, and indirect signals, can remain.
 
 1. **Skill credit does not measure depth:** Demonstrating Python in one project scores `1.0`, the same as five years of production Python.
 2. **Heuristic section segmentation:** Unusual resume templates or multi-column PDFs can scramble section headers; such files are flagged `partial` / `unreliable`.

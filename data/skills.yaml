@@ -13,7 +13,6 @@ skills:
     - torch
   TensorFlow:
     - tensorflow
-    - tf
   Scikit-learn:
     - scikit-learn
     - sklearn

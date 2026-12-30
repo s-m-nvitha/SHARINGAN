@@ -35,9 +35,15 @@ def run_screening(
 
     results: list[CandidateResult] = []
     passage_counts: dict[str, int] = {}
+    used_ids: set[str] = set()
 
     for path in resume_paths:
         doc = parse_resume(path)
+        base_id, suffix = doc.candidate_id, 2
+        while doc.candidate_id in used_ids:
+            doc.candidate_id = f"{base_id}-{suffix}"
+            suffix += 1
+        used_ids.add(doc.candidate_id)
         if doc.status == "failed":
             results.append(
                 CandidateResult(

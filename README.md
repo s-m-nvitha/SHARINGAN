@@ -129,6 +129,13 @@ python evaluate.py --jd data/job_description.txt --resumes data/sample_resumes -
 ```
 This screens all resumes in `data/sample_resumes/`, prints the ranked table alongside a TF-IDF baseline, and writes `outputs/ranked.csv` and `outputs/ranked.json`.
 
+### Frontend development mode
+Run `python app.py` in one terminal and `cd frontend && npm run dev` in another, then open `http://localhost:5173` (API calls are proxied to port 8000).
+
+### Where files are written
+- `outputs/ranked.csv`, `outputs/ranked.json`: written by `evaluate.py`
+- `outputs/uploaded_resumes/`, `outputs/jd_library.json`: written by the web app, ignored by Git
+
 ---
 
 ## 8. Sample Output (12 Synthetic Resumes — Junior ML Engineer)

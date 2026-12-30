@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import mimetypes
 import os
@@ -524,6 +525,9 @@ class SharinganHandler(BaseHTTPRequestHandler):
                     dest = UPLOAD_DIR / name
                     dest.write_bytes(content)
                     saved.append(dest)
+                # The staged set changes, so earlier results no longer describe it
+                STATE.last_result = None
+                STATE.active_run_id = None
                 if should_replace:
                     STATE.staged_files = saved
                 else:
@@ -532,6 +536,15 @@ class SharinganHandler(BaseHTTPRequestHandler):
                         if s.name in existing_names:
                             STATE.staged_files = [p for p in STATE.staged_files if p.name != s.name]
                         STATE.staged_files.append(s)
+                # The same file uploaded under two names counts once
+                seen: set[bytes] = set()
+                unique: list[Path] = []
+                for staged in STATE.staged_files:
+                    digest = hashlib.sha256(staged.read_bytes()).digest()
+                    if digest not in seen:
+                        seen.add(digest)
+                        unique.append(staged)
+                STATE.staged_files = unique
                 STATE.staged_source = "uploaded" if STATE.staged_files else "none"
             self._send_json(STATE.serialize_state())
             return
@@ -540,13 +553,21 @@ class SharinganHandler(BaseHTTPRequestHandler):
             with STATE.lock:
                 STATE.staged_files = sorted(p for p in SAMPLE_RESUMES_DIR.iterdir() if p.is_file())
                 STATE.staged_source = "samples" if STATE.staged_files else "none"
+                STATE.last_result = None
+                STATE.active_run_id = None
             self._send_json(STATE.serialize_state())
             return
 
         if path == "/api/screen":
             with STATE.lock:
-                if not STATE.staged_files:
-                    self._send_json({"error": "No resume files staged for screening."}, HTTPStatus.BAD_REQUEST)
+                if not STATE.jd.raw_text.strip():
+                    self._send_json({"error": "Select a job description first."}, HTTPStatus.BAD_REQUEST)
+                    return
+                if not any(
+                    p.suffix.lower() in {".pdf", ".docx", ".txt"} and p.is_file() and p.stat().st_size > 0
+                    for p in STATE.staged_files
+                ):
+                    self._send_json({"error": "Upload at least one valid PDF, DOCX or TXT resume."}, HTTPStatus.BAD_REQUEST)
                     return
                 STATE._run_and_record()
             self._send_json(STATE.serialize_state())

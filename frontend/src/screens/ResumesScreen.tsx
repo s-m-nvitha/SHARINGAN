@@ -25,6 +25,8 @@ export const ResumesScreen: React.FC<Props> = ({
   const { audit, candidates, staged_files, staged_source, job_description } = state
 
   const screenedNames = new Set(candidates.map((c) => c.filename))
+  const stagedNames = new Set(staged_files.map((f) => f.name))
+  const results = candidates.filter((c) => stagedNames.has(c.filename))
   const pendingStaged = staged_files.filter((f) => !screenedNames.has(f.name))
   const validFiles = staged_files.filter((f) => f.valid !== false)
   const invalidFiles = staged_files.filter((f) => f.valid === false)
@@ -157,7 +159,7 @@ export const ResumesScreen: React.FC<Props> = ({
                 </td>
               </tr>
             ))}
-            {candidates.map((c) => {
+            {results.map((c) => {
               const resultLabel =
                 c.extraction_status === 'failed'
                   ? 'Not scored'

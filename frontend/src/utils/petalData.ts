@@ -87,12 +87,8 @@ export const buildSevenPetals = (
   const projSkillHits = evidence.filter(
     (e) => e.status === 'demonstrated' && (e.section === 'projects' || e.section === 'internships' || e.section === 'experience'),
   )
-  const projStrength =
-    projLines.length > 0
-      ? Math.min(1, 0.45 + projSkillHits.length * 0.14)
-      : projSkillHits.length > 0
-      ? Math.min(0.7, projSkillHits.length * 0.15)
-      : 0
+  // Share of JD skills shown in practical work, so the petal comes from evidence only
+  const projStrength = evidence.length > 0 ? projSkillHits.length / evidence.length : 0
 
   // 6. Tools & Technologies (languages, frameworks, libraries, DBs, tools from JD)
   const toolEv = evidence.filter((e) => TOOL_KEYWORDS.has(e.requirement.toLowerCase()))
@@ -167,7 +163,12 @@ export const buildSevenPetals = (
         expLines.length > 0
           ? expLines.slice(0, 4).map((ln, i) => ({
               label: `Experience line ${i + 1}`,
-              status: candidate.documented_experience_years !== null ? 'demonstrated' : 'unreliable',
+              status:
+                candidate.documented_experience_years === null
+                  ? 'unreliable'
+                  : score.experience > 0
+                  ? 'demonstrated'
+                  : 'listed',
               excerpt: ln,
               section: 'experience',
             }))
@@ -212,15 +213,7 @@ export const buildSevenPetals = (
       tier: tierFromStrength(projStrength),
       scoreText: `${projLines.length} lines · ${projSkillHits.length} skills shown`,
       requirements: ['Applied implementation in projects or internships'],
-      evidenceItems:
-        projLines.length > 0
-          ? projLines.slice(0, 4).map((ln, i) => ({
-              label: `Project / Internship ${i + 1}`,
-              status: 'demonstrated',
-              excerpt: ln,
-              section: 'projects',
-            }))
-          : mapEvItems(projSkillHits.slice(0, 4)),
+      evidenceItems: mapEvItems(projSkillHits.slice(0, 4)),
       missingNote:
         projLines.length === 0 && projSkillHits.length === 0
           ? 'No project or internship implementation passages found in resume.'
@@ -254,7 +247,7 @@ export const buildSevenPetals = (
       requirements: ['Overall alignment between JD requirements and resume passages'],
       evidenceItems: topSem.slice(0, 4).map((m) => ({
         label: `cos ${m.similarity.toFixed(2)} — ${m.jd_passage.slice(0, 42)}`,
-        status: m.similarity >= 0.45 ? 'demonstrated' : m.similarity >= 0.25 ? 'related' : 'not_found',
+        status: m.similarity >= 0.25 ? 'related' : 'not_found',
         excerpt: m.resume_passage || 'No passage matched',
         section: 'semantic',
       })),

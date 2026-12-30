@@ -291,3 +291,51 @@ def test_education_no_false_positives_on_be_or_ms() -> None:
     assert edu == []
 
 
+SKILLS_UNDER_TEST = {"Python", "SQL", "Machine Learning"}
+
+
+@pytest.mark.parametrize(
+    "dates",
+    ["01/2024 - 12/2024", "Jan '24 - Dec '24", "Jan. 2024 - Dec. 2024", "Jan - Dec 2024", "January 2024 to December 2024"],
+)
+def test_common_date_formats(dates: str) -> None:
+    sections = segment_sections(f"EXPERIENCE\nML Intern, Lab ({dates})\n- Built Python models.")
+    years, _ = extract_experience_years(sections, SKILLS_UNDER_TEST)
+    assert years == 1.0
+
+
+@pytest.mark.parametrize("title", ["Digital Marketing Intern", "Sales Associate, AI Model Store"])
+def test_unrelated_roles_earn_no_experience(title: str) -> None:
+    sections = segment_sections(f"EXPERIENCE\n{title} (Jan 2020 - Dec 2024)\n- Ran campaigns.")
+    years, _ = extract_experience_years(sections, SKILLS_UNDER_TEST)
+    assert years == 0.0
+
+
+def test_title_above_date_line_stays_with_its_role() -> None:
+    sections = segment_sections(
+        "EXPERIENCE\nSales Associate, Shop\nJan 2020 - Dec 2022\n- Sold phones.\n"
+        "ML Intern, Lab\nJan 2024 - Mar 2024\n- Built Python models."
+    )
+    years, _ = extract_experience_years(sections, SKILLS_UNDER_TEST)
+    assert years == 0.25
+
+
+@pytest.mark.parametrize("line", ["BE in Computer Science", "MS in Data Science", "BS in Mathematics", "b.e. computer science", "M.E. (CSE)"])
+def test_degree_forms(line: str) -> None:
+    found, _ = extract_education({"education": [line]}, line)
+    assert found
+
+
+@pytest.mark.parametrize("line", ["I want to be a developer", "Cut latency to 20 ms", "Used MS Excel daily"])
+def test_ordinary_words_are_not_degrees(line: str) -> None:
+    found, _ = extract_education({}, line)
+    assert not found
+
+
+def test_more_negation_forms() -> None:
+    assert is_negated_mention("I have no Python experience", "Python")
+    assert is_negated_mention("Not experienced in Docker", "Docker")
+    assert is_negated_mention("Yet to learn PyTorch", "PyTorch")
+    assert not is_negated_mention("No experience with Java, but 3 years of Python", "Python")
+
+

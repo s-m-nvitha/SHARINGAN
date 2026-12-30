@@ -17,6 +17,9 @@ NEGATION_PATTERNS = (
     r"\bno\s+knowledge\s+of\b",
     r"\bwithout\s+(?:any\s+)?experience\s+(?:with|in)\b",
     r"\bnever\s+used\b",
+    r"\bnot\s+experienced\s+(?:with|in)\b",
+    r"\bno\s+hands[- ]on\s+experience\s+(?:with|in)\b",
+    r"\byet\s+to\s+learn\b",
     r"\bhave\s+not\s+used\b",
     r"\bhaven't\s+used\b",
     r"\black(?:s|ing)?\s+(?:experience\s+(?:with|in)\s+)?",
@@ -24,14 +27,16 @@ NEGATION_PATTERNS = (
 
 
 def is_negated_mention(passage_text: str, term: str) -> bool:
-    """Detect whether a skill mention appears inside a negation clause."""
-    lower = passage_text.lower()
+    """True when every clause that mentions the term negates it."""
     term_esc = re.escape(term.lower())
-    for neg in NEGATION_PATTERNS:
-        pattern = re.compile(neg + r"[^.;\n]{0,40}\b" + term_esc + r"\b", re.IGNORECASE)
-        if pattern.search(lower):
-            return True
-    return False
+    mention = re.compile(r"(?<![a-z0-9_+#])" + term_esc + r"(?![a-z0-9_+#])")
+    negations = [re.compile(neg + r"[^.;\n]{0,40}(?<![a-z0-9_+#])" + term_esc) for neg in NEGATION_PATTERNS]
+    # "no Python experience"
+    negations.append(re.compile(r"\bno\s+(?:\w+\s+){0,2}" + term_esc + r"\s+(?:experience|knowledge|exposure)"))
+
+    clauses = re.split(r";|\.\s|\bbut\b|\bhowever\b|\balthough\b", passage_text.lower())
+    mentioning = [c for c in clauses if mention.search(c)]
+    return bool(mentioning) and all(any(n.search(c) for n in negations) for c in mentioning)
 
 
 def _find_term_in_passage(passage_text: str, term: str) -> str | None:

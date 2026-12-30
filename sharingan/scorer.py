@@ -53,7 +53,7 @@ def _education_matches(education_found: list[str], requirement: str | None) -> b
     joined = " ".join(education_found).lower()
 
     bachelor_tokens = ("bachelor", "b.tech", "btech", "b.e", "be ", "b.sc", "bsc", "b.s", "bs ")
-    master_tokens = ("master", "m.tech", "mtech", "m.sc", "msc", "m.s", "ms ", "mca", "ph.d", "phd")
+    master_tokens = ("master", "m.tech", "mtech", "m.sc", "msc", "m.s", "ms ", "mca", "ph.d", "phd", "m.e")
 
     has_bachelor_or_higher = any(t in joined for t in (*bachelor_tokens, *master_tokens))
     has_master_or_higher = any(t in joined for t in master_tokens)

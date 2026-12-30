@@ -3,6 +3,7 @@ import { CompareScreen } from './screens/CompareScreen'
 import { EvidenceLedgerScreen } from './screens/EvidenceLedgerScreen'
 import { HeatmapScreen } from './screens/HeatmapScreen'
 import { HistoryExportScreen } from './screens/HistoryExportScreen'
+import { JDLibraryScreen } from './screens/JDLibraryScreen'
 import { JobDescriptionScreen } from './screens/JobDescriptionScreen'
 import { RankingScreen } from './screens/RankingScreen'
 import { ResumesScreen } from './screens/ResumesScreen'
@@ -13,6 +14,7 @@ import { AppStatePayload, JDRequirement, ScreenId } from './types'
 
 const NAV_ITEMS: Array<{ id: ScreenId; label: string }> = [
   { id: 'workspace', label: 'Workspace' },
+  { id: 'library', label: 'JD Library' },
   { id: 'jd', label: 'Job description' },
   { id: 'resumes', label: 'Resumes' },
   { id: 'ranking', label: 'Ranking' },
@@ -161,6 +163,20 @@ export const App: React.FC = () => {
           />
         )}
 
+        {screen === 'library' && (
+          <JDLibraryScreen
+            library={state.jd_library}
+            activeJdId={state.active_jd_id}
+            onCreateJD={(payload) => postJson('/api/jds/create', payload)}
+            onEditJD={(payload) => postJson('/api/jds/edit', payload)}
+            onDeleteJD={(jdId) => postJson('/api/jds/delete', { jd_id: jdId })}
+            onSelectJD={async (jdId, runId, nextScreen) => {
+              await postJson('/api/jds/select', { jd_id: jdId, run_id: runId })
+              if (nextScreen) setScreen(nextScreen)
+            }}
+          />
+        )}
+
         {screen === 'jd' && (
           <JobDescriptionScreen
             jd={state.job_description}
@@ -186,6 +202,7 @@ export const App: React.FC = () => {
         {screen === 'ranking' && (
           <RankingScreen
             candidates={state.candidates}
+            jd={state.job_description}
             failedCount={state.audit.failed_count}
             onSelectCandidate={(id, next) => {
               setSelectedCandidateId(id)
@@ -210,6 +227,7 @@ export const App: React.FC = () => {
         {screen === 'breakdown' && (
           <ScoreBreakdownScreen
             candidates={state.candidates}
+            jd={state.job_description}
             selectedCandidateId={selectedCandidateId}
             onSelectCandidateId={setSelectedCandidateId}
             onNavigate={setScreen}

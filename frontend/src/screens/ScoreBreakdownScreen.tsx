@@ -1,9 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { PetalInspector } from '../components/PetalInspector'
 import { SharinganBloom } from '../components/SharinganBloom'
-import { CandidateResult, ScreenId } from '../types'
+import { CandidateResult, JobDescription, ScreenId } from '../types'
+import { PetalDatum } from '../utils/petalData'
 
 interface Props {
   candidates: CandidateResult[]
+  jd: JobDescription
   selectedCandidateId: string
   onSelectCandidateId: (id: string) => void
   onNavigate: (screen: ScreenId) => void
@@ -12,11 +15,13 @@ interface Props {
 
 export const ScoreBreakdownScreen: React.FC<Props> = ({
   candidates,
+  jd,
   selectedCandidateId,
   onSelectCandidateId,
   onNavigate,
   onCompareWithRank1,
 }) => {
+  const [selectedPetal, setSelectedPetal] = useState<PetalDatum | null>(null)
   const rankable = candidates.filter((c) => c.rank !== null)
   const candidate =
     rankable.find((c) => c.candidate_id === selectedCandidateId) || rankable[0]
@@ -116,7 +121,14 @@ export const ScoreBreakdownScreen: React.FC<Props> = ({
 
       <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr 290px', gap: 18 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <SharinganBloom candidate={candidate} size={250} showLabels />
+          <SharinganBloom
+            candidate={candidate}
+            jd={jd}
+            size={270}
+            showLabels
+            selectedPetalId={selectedPetal?.id || null}
+            onSelectPetal={(p) => setSelectedPetal(p)}
+          />
           <div style={{ marginTop: 8, textAlign: 'center' }}>
             <span className="serif" style={{ fontSize: 52, lineHeight: 1 }}>
               {score.total}
@@ -214,6 +226,16 @@ export const ScoreBreakdownScreen: React.FC<Props> = ({
           ))}
         </div>
       </div>
+
+      {selectedPetal && (
+        <div style={{ marginTop: 18 }}>
+          <PetalInspector
+            candidateId={candidate.candidate_id}
+            petal={selectedPetal}
+            onClose={() => setSelectedPetal(null)}
+          />
+        </div>
+      )}
 
       <p style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 14 }}>
         Engine credit rules: demonstrated 1.0 · listed 0.7 · related 0.0 · not found 0.0 ·

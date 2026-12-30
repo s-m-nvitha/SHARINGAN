@@ -1,10 +1,13 @@
 import React, { useMemo, useState } from 'react'
+import { PetalInspector } from '../components/PetalInspector'
 import { SegmentedBar } from '../components/SegmentedBar'
 import { SharinganBloom } from '../components/SharinganBloom'
-import { CandidateResult, ScreenId } from '../types'
+import { CandidateResult, JobDescription, ScreenId } from '../types'
+import { PetalDatum } from '../utils/petalData'
 
 interface Props {
   candidates: CandidateResult[]
+  jd: JobDescription
   failedCount: number
   onSelectCandidate: (id: string, nextScreen: ScreenId) => void
   onCompareTop2: (a: string, b: string) => void
@@ -12,12 +15,16 @@ interface Props {
 
 export const RankingScreen: React.FC<Props> = ({
   candidates,
+  jd,
   failedCount,
   onSelectCandidate,
   onCompareTop2,
 }) => {
   const [sortBy, setSortBy] = useState<'total' | 'required' | 'semantic'>('total')
   const [filterBy, setFilterBy] = useState<'all' | 'clean' | 'review'>('all')
+  const [inspected, setInspected] = useState<{ candidateId: string; petal: PetalDatum } | null>(
+    null,
+  )
 
   const ranked = useMemo(() => {
     const base = candidates.filter((c) => c.rank !== null)
@@ -41,8 +48,8 @@ export const RankingScreen: React.FC<Props> = ({
         <div>
           <h1 className="page-title">Candidate ranking</h1>
           <p className="page-sub">
-            {candidates.filter((c) => c.rank !== null).length} ranked · {failedCount} files could
-            not be read and are not ranked
+            {jd.title} · {candidates.filter((c) => c.rank !== null).length} ranked · {failedCount}{' '}
+            files could not be read · click any flower petal to inspect category evidence
           </p>
         </div>
         <div className="header-actions">
@@ -75,73 +82,100 @@ export const RankingScreen: React.FC<Props> = ({
         </div>
       </div>
 
+      {ranked.length === 0 && (
+        <div className="card">
+          No screening results for <strong>{jd.title}</strong> yet. Go to <strong>Resumes</strong>{' '}
+          and click <strong>Run screening</strong>.
+        </div>
+      )}
+
       {ranked.map((c) => {
         const reqEntries = c.evidence.filter((e) => e.category === 'required')
         const shownCount = reqEntries.filter(
           (e) => e.status === 'demonstrated' || e.status === 'listed' || e.status === 'unreliable',
         ).length
         const relatedCount = reqEntries.filter((e) => e.status === 'related').length
+        const isInspectedCand = inspected?.candidateId === c.candidate_id
 
         return (
-          <div key={c.candidate_id} className={`ranking-card ${c.rank === 1 ? 'top' : ''}`}>
-            <div className="serif" style={{ fontSize: 32, color: 'var(--text-muted)', textAlign: 'center' }}>
-              {c.rank}
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <SharinganBloom candidate={c} size={64} />
-            </div>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <strong className="mono" style={{ fontSize: 13.5 }}>
-                  {c.candidate_id}
-                </strong>
-                {c.needs_review ? (
-                  <span className="pill-badge">Human review</span>
-                ) : (
-                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Read cleanly</span>
-                )}
-                <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>
-                  {shownCount}/{reqEntries.length} required shown
-                  {relatedCount > 0 ? ` + ${relatedCount} related` : ''}
-                </span>
+          <div key={c.candidate_id}>
+            <div className={`ranking-card ${c.rank === 1 ? 'top' : ''}`}>
+              <div className="serif" style={{ fontSize: 32, color: 'var(--text-muted)', textAlign: 'center' }}>
+                {c.rank}
               </div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <SharinganBloom
+                  candidate={c}
+                  jd={jd}
+                  size={74}
+                  selectedPetalId={isInspectedCand ? inspected.petal.id : null}
+                  onSelectPetal={(petal) => setInspected({ candidateId: c.candidate_id, petal })}
+                />
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <strong className="mono" style={{ fontSize: 13.5 }}>
+                    {c.candidate_id}
+                  </strong>
+                  {c.needs_review ? (
+                    <span className="pill-badge">Human review</span>
+                  ) : (
+                    <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Read cleanly</span>
+                  )}
+                  <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>
+                    {shownCount}/{reqEntries.length} required shown
+                    {relatedCount > 0 ? ` + ${relatedCount} related` : ''}
+                  </span>
+                </div>
 
-              <SegmentedBar candidate={c} />
+                <SegmentedBar candidate={c} />
 
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>
-                Required <strong>{c.score.required_skills}</strong>/50 · Preferred{' '}
-                <strong>{c.score.preferred_skills}</strong>/10 · Semantic{' '}
-                <strong>{c.score.semantic_relevance}</strong>/25 · Experience{' '}
-                <strong>{c.score.experience}</strong>/10 · Education{' '}
-                <strong>{c.score.education}</strong>/5
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>
+                  Required <strong>{c.score.required_skills}</strong>/50 · Preferred{' '}
+                  <strong>{c.score.preferred_skills}</strong>/10 · Semantic{' '}
+                  <strong>{c.score.semantic_relevance}</strong>/25 · Experience{' '}
+                  <strong>{c.score.experience}</strong>/10 · Education{' '}
+                  <strong>{c.score.education}</strong>/5
+                </div>
+                <div style={{ fontSize: 12.5, color: 'var(--text-dim)' }}>{c.explanation_summary}</div>
               </div>
-              <div style={{ fontSize: 12.5, color: 'var(--text-dim)' }}>{c.explanation_summary}</div>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <div className="serif" style={{ fontSize: 36, lineHeight: 1 }}>
-                {c.score.total}
+              <div style={{ textAlign: 'right' }}>
+                <div className="serif" style={{ fontSize: 36, lineHeight: 1 }}>
+                  {c.score.total}
+                </div>
+                <button
+                  className="btn btn-sm"
+                  style={{
+                    border: 'none',
+                    background: 'none',
+                    color: 'var(--gold)',
+                    padding: '4px 0',
+                    marginTop: 4,
+                  }}
+                  onClick={() => onSelectCandidate(c.candidate_id, 'breakdown')}
+                >
+                  How? →
+                </button>
               </div>
-              <button
-                className="btn btn-sm"
-                style={{
-                  border: 'none',
-                  background: 'none',
-                  color: 'var(--gold)',
-                  padding: '4px 0',
-                  marginTop: 4,
-                }}
-                onClick={() => onSelectCandidate(c.candidate_id, 'breakdown')}
-              >
-                How? →
-              </button>
             </div>
+
+            {isInspectedCand && (
+              <div style={{ marginBottom: 14 }}>
+                <PetalInspector
+                  candidateId={c.candidate_id}
+                  petal={inspected.petal}
+                  onClose={() => setInspected(null)}
+                />
+              </div>
+            )}
           </div>
         )
       })}
 
       <p style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 14 }}>
-        Each tick is one point: 50 required, 10 preferred, 25 semantic (coral), 10 experience, 5
-        education. Cream = listed, blue = unreliable/review.
+        Each flower petal represents one of the 7 evidence categories (Required, Preferred,
+        Experience, Education, Projects, Tools & Technologies, Semantic Relevance). Click any petal
+        to inspect its resume evidence.
       </p>
     </div>
   )

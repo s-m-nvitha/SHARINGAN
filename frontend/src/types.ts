@@ -1,5 +1,6 @@
 export type ScreenId =
   | 'workspace'
+  | 'library'
   | 'jd'
   | 'resumes'
   | 'ranking'
@@ -9,6 +10,27 @@ export type ScreenId =
   | 'heatmap'
   | 'review'
   | 'history'
+
+export interface JDLibraryRunSummary {
+  run_id: string
+  timestamp: string
+  ranked_count: number
+  total_files: number
+}
+
+export interface JDLibraryEntry {
+  id: string
+  title: string
+  department: string
+  is_sample: boolean
+  created_at: string
+  run_count: number
+  last_run_at: string | null
+  required_count: number
+  preferred_count: number
+  raw_text: string
+  runs: JDLibraryRunSummary[]
+}
 
 export type EvidenceStatus = 'demonstrated' | 'listed' | 'related' | 'not_found' | 'unreliable'
 
@@ -150,6 +172,9 @@ export interface AuditReport {
 }
 
 export interface AppStatePayload {
+  active_jd_id: string
+  active_run_id: string | null
+  jd_library: JDLibraryEntry[]
   job_description: JobDescription
   staged_files: Array<{ name: string; size: number }>
   candidates: CandidateResult[]

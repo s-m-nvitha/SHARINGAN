@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react'
+import { PetalInspector } from '../components/PetalInspector'
 import { SharinganBloom } from '../components/SharinganBloom'
 import { AppStatePayload, ScreenId } from '../types'
+import { PetalDatum } from '../utils/petalData'
 
 interface Props {
   state: AppStatePayload
@@ -19,6 +21,7 @@ export const WorkspaceScreen: React.FC<Props> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [dragActive, setDragActive] = useState(false)
+  const [selectedPetal, setSelectedPetal] = useState<PetalDatum | null>(null)
 
   const ranked = state.candidates.filter((c) => c.rank !== null)
   const topCandidate = ranked[0]
@@ -34,8 +37,9 @@ export const WorkspaceScreen: React.FC<Props> = ({
             the resume.
           </h1>
           <p className="page-sub" style={{ maxWidth: 460, marginBottom: 24, fontSize: 14.5 }}>
-            Every candidate blooms from their evidence: one filament for each point earned, dark for
-            each point missed. Click any score to read the lines behind it.
+            Every candidate blooms across seven evidence petals: Required Skills, Preferred Skills,
+            Experience, Education, Projects, Tools & Technologies, and Semantic Relevance. Click any
+            petal to inspect its evidence.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button
@@ -47,6 +51,9 @@ export const WorkspaceScreen: React.FC<Props> = ({
                 ? 'Screening resumes…'
                 : `Screen ${state.staged_files.length} resumes →`}
             </button>
+            <button className="btn" onClick={() => onNavigate('library')}>
+              JD Library ({state.jd_library.length})
+            </button>
             <button className="btn" onClick={() => onNavigate('ranking')}>
               Open last results
             </button>
@@ -56,18 +63,37 @@ export const WorkspaceScreen: React.FC<Props> = ({
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           {topCandidate ? (
             <>
-              <SharinganBloom candidate={topCandidate} size={290} showLabels />
+              <SharinganBloom
+                candidate={topCandidate}
+                jd={jd}
+                size={310}
+                showLabels
+                selectedPetalId={selectedPetal?.id || null}
+                onSelectPetal={(p) => setSelectedPetal(p)}
+              />
               <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>
-                {topCandidate.candidate_id} · {topCandidate.score.total} of 100 filaments lit
+                {topCandidate.candidate_id} · {topCandidate.score.total}/100 · click any petal to inspect
               </div>
             </>
           ) : (
             <div className="card" style={{ textAlign: 'center', padding: 40 }}>
-              <div className="stat-label">Run screening to render the candidate evidence bloom.</div>
+              <div className="stat-label">
+                No screening run for <strong>{jd.title}</strong> yet. Click Screen resumes to bloom.
+              </div>
             </div>
           )}
         </div>
       </div>
+
+      {selectedPetal && topCandidate && (
+        <div style={{ marginBottom: 20 }}>
+          <PetalInspector
+            candidateId={topCandidate.candidate_id}
+            petal={selectedPetal}
+            onClose={() => setSelectedPetal(null)}
+          />
+        </div>
+      )}
 
       <div className="grid-3">
         <div className="card">

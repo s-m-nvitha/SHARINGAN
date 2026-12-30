@@ -1,92 +1,136 @@
+<div align="center">
+
 # SHARINGAN — See Beyond the Resume
 
 **Explainable AI-Powered Resume Screening Agent**  
-*Agentic AI • Talent Intelligence • Smart Recruitment*  
-Developed for the **Rooman Technologies — Junior AI Research Associate, 24-Hour AI Agent Challenge**.
+*Agentic AI • Talent Intelligence • Smart Recruitment*
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![NLP](https://img.shields.io/badge/Model-all--MiniLM--L6--v2-F5A623?style=flat-square)](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+[![Runtime](https://img.shields.io/badge/Inference-PyTorch%20%2B%20ONNX%20Runtime-005CED?style=flat-square)](https://onnxruntime.ai/)
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Tests](https://img.shields.io/badge/Pytest-48%20Passed-2EA44F?style=flat-square)](tests/test_sharingan.py)
+[![API](https://img.shields.io/badge/Paid%20APIs-None%20Required-8E8E98?style=flat-square)](#-9-nlp-model-choice-llm-role--tradeoffs)
+
+Built for the **Rooman Technologies — Junior AI Research Associate (24-Hour AI Agent Challenge)**<br/>
+Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
+
+</div>
 
 ---
 
 ## 1. Project Overview
 
-SHARINGAN is an explainable AI-powered resume screening agent that evaluates, ranks, and compares candidates against a job description using local sentence embeddings (`sentence-transformers/all-MiniLM-L6-v2`), structured information extraction, deterministic scoring, and an inspectable **Evidence Ledger**.
+**SHARINGAN** is an explainable AI-powered resume screening agent that evaluates, ranks, and compares multiple candidates (`PDF`, `DOCX`, `TXT`) against any job description using local sentence embeddings (`sentence-transformers/all-MiniLM-L6-v2`), structured information extraction, deterministic scoring, and an inspectable **Evidence Ledger**.
 
-**Core philosophy:** *SHARINGAN never just tells a recruiter who ranks first. It shows exactly how, why, and on what evidence that ranking was produced.*
-
----
-
-## 2. Problem Statement
-
-Traditional resume screening suffers from:
-- Time-consuming manual review across large applicant pools.
-- Brittle keyword matching that misses paraphrased skills (`sklearn` vs `Scikit-learn`, `torch` vs `PyTorch`).
-- Keyword stuffing that inflates scores without real project/work demonstration.
-- Black-box AI scores with no supporting excerpts.
-- Silent failures on scanned PDFs, damaged DOCX files, or multi-column layouts.
+> **Core Philosophy:** *SHARINGAN never just tells a recruiter who ranks first. It shows exactly how, why, and on what resume evidence that ranking was produced.*
 
 ---
 
-## 3. Key Features
+## 2. End-to-End Architecture & Workflow
 
-- **Multi-format parsing (`PDF`, `DOCX`, `TXT`)** via PyMuPDF and `python-docx` (including DOCX tables), with layout and failure diagnostics.
-- **Evidence Ledger:** Links every job requirement to the exact supporting resume excerpt, section, match type, and point contribution.
-- **Demonstrated vs. Listed Distinction:** Credits skills demonstrated in `Experience` / `Internships` / `Projects` (`1.0`) higher than skills merely listed in a `Skills` section (`0.7`), reducing keyword stuffing.
-- **Negation & Token-Boundary Awareness:** Ignores negated mentions (e.g., `"No experience with Docker"`) and strictly separates `Java` from `JavaScript`.
-- **Related Signal Tracking:** Surfaces transferable skills (e.g., `Podman` for `Docker`, `TensorFlow` for `PyTorch`) as `Related` (`0` exact credit) for human review.
-- **PII Redaction:** Strips emails, phone numbers, URLs, and leading name headers before scoring (`name-swap invariant`).
-- **10-Screen Editorial Web UI:** Workspace with 100-filament radial evidence bloom, JD analysis with inline phrase highlights, pipeline-step Resume Processing, Candidate Ranking with 100-tick bars, Evidence Ledger, Score Breakdown with 9-step Screening Trace, Pairwise Compare, Requirement Heatmap, Review Center, and CSV/JSON Export.
+![SHARINGAN End-to-End System Workflow](docs/architecture_workflow.jpg)
+
+### Pipeline Walkthrough
+1. **Input & JD Library:** Select or create a Job Description (saved per-JD in `outputs/jd_library.json` alongside 5 built-in sample JDs) and upload 10+ `PDF`, `DOCX`, or `TXT` resumes (strictly isolated from sample data).
+2. **Document Parsing (`parser.py`):** Extracts text via `PyMuPDF` and `python-docx` (including DOCX tables); flags scanned PDFs, damaged files, and multi-column layouts without crashing the batch.
+3. **PII Redaction & Extraction (`redactor.py`, `extractor.py`):** Masks names, emails, phones, and URLs for name-swap invariance; segments Experience, Internships, Projects, Skills, and Education; merges overlapping date intervals; filters out unrelated non-technical roles.
+4. **Local NLP Embeddings (`embeddings.py`):** Encodes JD requirements and individual resume passages into 384-d L2-normalized vectors using `all-MiniLM-L6-v2` (PyTorch primary with automatic Microsoft-signed ONNX Runtime fallback).
+5. **Evidence & Semantic Matching (`matcher.py`):** Classifies each requirement as `Demonstrated`, `Listed`, `Related`, `Not found`, or `Unreliable`; enforces clause-level negation checks (`"No experience with Docker"`) and `Java` vs `JavaScript` separation.
+6. **Transparent 100-Pt Scoring & Ranking (`scorer.py`, `ranking.py`):** Computes 5 weighted components (`50 / 10 / 25 / 10 / 5`); keeps failed parses unranked in the Review Center.
+7. **Explainability & Evidence Ledger (`evidence.py`, `explanations.py`):** Connects every score to exact highlighted resume quotes, generates pairwise candidate comparisons, 7-petal visual evidence blooms, and candidate-vs-requirement heatmaps.
+8. **Web UI & Exports (`app.py`, `exporter.py`, `evaluate.py`):** Serves the 11-screen interactive dark UI and exports `ranked.csv` and evidence-backed `ranked.json`.
+
+---
+
+## 3. Problem Statement & Challenge Alignment
+
+Traditional resume screening suffers from time-consuming manual review, brittle keyword matching that misses paraphrased skills (`sklearn` vs `Scikit-learn`, `torch` vs `PyTorch`), keyword stuffing, black-box AI scores, and silent failures on scanned or damaged documents.
+
+### Rooman Challenge Rubric Checklist
+
+| Evaluation Category | Weight | How SHARINGAN Addresses It |
+|---|---:|---|
+| **Working end-to-end resume screening agent** | 30 | Parses PDF/DOCX/TXT, handles 10+ resumes in a single run, ranks with reasoning, exports CSV & JSON |
+| **Approach, NLP similarity & model choice** | 25 | Passage-level `all-MiniLM-L6-v2` (384-d) + deterministic skill/alias/negation matching + TF-IDF baseline |
+| **Code quality and organization** | 20 | Modular `sharingan/` package (`14` focused modules), typed dataclasses, `48` automated `pytest` tests |
+| **README clarity and reproducibility** | 15 | One-command `run.bat` / `run.sh`, pinned `requirements.txt`, `.env.example`, sample JD & 12 resumes |
+| **Tradeoff notes and reasoning** | 10 | Documented in Section 9 & [SCORING_METHODOLOGY.md](SCORING_METHODOLOGY.md) with honest limitations |
 
 ---
 
 ## 4. Technology Stack
 
-- **Core:** Python 3.11+ (tested on Python 3.14.5), NumPy, Pandas, PyYAML, Pytest
-- **Document Parsing:** PyMuPDF (`pymupdf`), `python-docx`
-- **NLP Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` (PyTorch primary with automatic ONNX Runtime fallback for environments where PyTorch DLLs are restricted)
-- **Web UI & Server:** React 18 + Vite + TypeScript served by Python's built-in `http.server` (`app.py`) — zero external web frameworks or paid API keys required.
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Core Language** | Python 3.11+ (tested on 3.14.5) | Pipeline orchestration, extraction, scoring, CLI |
+| **Document Parsing** | PyMuPDF (`pymupdf`), `python-docx` | Text extraction from PDF, DOCX paragraphs/tables, TXT |
+| **NLP Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` | 384-d local sentence/passage semantic embeddings |
+| **ONNX Fallback** | `onnxruntime`, `tokenizers`, `huggingface-hub` | Microsoft-signed ONNX inference when PyTorch DLLs are restricted |
+| **Data & Math** | NumPy, Pandas, PyYAML | Vectorized cosine similarity, ranking tables, CSV/JSON export |
+| **Web Server & UI** | Python `ThreadingHTTPServer`, React 18, Vite, TypeScript | 11-screen interactive dark UI with zero external web frameworks |
+| **Testing** | Pytest | 48 automated unit & integration tests |
 
 ---
 
-## 5. Architecture
+## 5. Repository Structure
 
 ```text
 SHARINGAN/
 ├── sharingan/
 │   ├── __init__.py
-│   ├── models.py        # Shared dataclasses (ParsedDocument, EvidenceEntry, ScoreBreakdown, etc.)
-│   ├── parser.py        # PDF, DOCX, TXT parsing + layout/failure diagnostics
-│   ├── redactor.py      # PII / name / contact redaction
-│   ├── jd_processor.py  # JD parsing preserving original text & highlight spans
-│   ├── extractor.py     # Section segmentation, passage splitting, date & degree extraction
-│   ├── embeddings.py    # all-MiniLM-L6-v2 loader (PyTorch + ONNX fallback) & passage cache
-│   ├── matcher.py       # Exact, alias, negation, related, and semantic passage matching
-│   ├── scorer.py        # Centralized 100-point weighted scoring engine
-│   ├── ranking.py       # Deterministic ranking + unparsed exclusion
-│   ├── evidence.py      # Requirement heatmap matrix builder
-│   ├── explanations.py  # Factual summaries, 9-step trace, pairwise comparison
-│   ├── audit.py         # Extraction audit report
-│   ├── exporter.py      # Ranked CSV and detailed JSON export
-│   └── pipeline.py      # End-to-end orchestrator
-├── frontend/            # React + Vite + TypeScript UI (10 screens)
+│   ├── models.py          # Shared dataclasses (ParsedDocument, EvidenceEntry, ScoreBreakdown)
+│   ├── parser.py          # PDF, DOCX, TXT parsing + layout/failure diagnostics
+│   ├── redactor.py        # PII / name / contact redaction
+│   ├── jd_processor.py    # JD parsing preserving original text & highlight spans
+│   ├── jd_library.py      # Multi-JD persistence & isolated per-JD screening runs
+│   ├── extractor.py       # Section segmentation, passage splitting, date & degree extraction
+│   ├── embeddings.py      # all-MiniLM-L6-v2 loader (PyTorch + ONNX fallback) & passage cache
+│   ├── matcher.py         # Exact, alias, negation, related, and semantic passage matching
+│   ├── scorer.py          # Centralized 100-point weighted scoring engine
+│   ├── ranking.py         # Deterministic ranking + unparsed exclusion
+│   ├── evidence.py        # Requirement heatmap matrix builder
+│   ├── explanations.py    # Factual summaries, 9-step trace, pairwise comparison
+│   ├── audit.py           # Extraction audit report
+│   ├── exporter.py        # Ranked CSV and detailed JSON export
+│   └── pipeline.py        # End-to-end orchestrator
+├── frontend/              # React + Vite + TypeScript UI (11 screens + 7-petal flower)
 ├── data/
 │   ├── job_description.txt
 │   ├── skills.yaml
-│   └── sample_resumes/  # 12 synthetic resumes (PDF, DOCX, TXT + edge cases)
-├── outputs/             # Generated ranked.csv and ranked.json
+│   └── sample_resumes/    # 12 synthetic resumes (PDF, DOCX, TXT + edge cases)
+├── docs/
+│   └── architecture_workflow.jpg
+├── outputs/               # Generated ranked.csv and ranked.json
 ├── tests/
-│   └── test_sharingan.py
+│   └── test_sharingan.py  # 48 automated tests
 ├── scripts/
 │   └── generate_sample_resumes.py
-├── app.py               # Web UI + REST API server
-├── evaluate.py          # CLI runner + TF-IDF baseline comparison
-├── SCORING_METHODOLOGY.md
+├── app.py                 # Web UI + REST API server
+├── evaluate.py            # CLI runner + TF-IDF baseline comparison
+├── run.bat / run.sh       # One-command setup & launch scripts
+├── SCORING_METHODOLOGY.md # Exact formulas & worked examples
+├── .env.example
 └── requirements.txt
 ```
 
 ---
 
-## 6. Installation
+## 6. Installation & Setup
 
-1. **Clone the repository and create a virtual environment:**
+### Option 1 — One-Command Setup & Launch (Recommended)
+- **Windows:** Double-click `run.bat` or run:
+  ```powershell
+  .\run.bat
+  ```
+- **macOS / Linux:**
+  ```bash
+  chmod +x run.sh && ./run.sh
+  ```
+This automatically creates `.venv`, installs `requirements.txt`, builds `frontend/dist` if missing, starts `app.py`, and opens **http://127.0.0.1:8000**.
+
+### Option 2 — Manual Setup
+1. **Clone and create a virtual environment:**
    ```bash
    git clone https://github.com/s-m-nvitha/SHARINGAN.git
    cd SHARINGAN
@@ -109,6 +153,12 @@ SHARINGAN/
    cd ..
    ```
 
+4. **Optional environment configuration** (copy `.env.example` to `.env` if you want to customize):
+   ```env
+   SHARINGAN_EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+   SHARINGAN_PORT=8000
+   ```
+
 > **First-run internet note:** On the first run, `sentence-transformers/all-MiniLM-L6-v2` weights (~90 MB) are downloaded from HuggingFace Hub and cached locally. No paid API keys are required.
 >
 > **Windows Application Control / Smart App Control note:** On Windows machines where Application Control blocks unsigned `torch` (`torch_cpu.dll`, `_C.pyd`) or `scikit-learn` binaries, `sharingan/embeddings.py` automatically falls back to Microsoft-signed `onnxruntime` + `tokenizers` loading the official ONNX export of `sentence-transformers/all-MiniLM-L6-v2` (`onnx/model.onnx`), and computes cosine similarities directly in NumPy—preserving identical 384-d embeddings without disabling Windows security.
@@ -117,34 +167,35 @@ SHARINGAN/
 
 ## 7. How to Run
 
-### One-Command Setup & Launch
-- **Windows:** Double-click `run.bat` or run `.\run.bat`
-- **macOS / Linux:** `chmod +x run.sh && ./run.sh`
-
-This automatically creates `.venv`, installs `requirements.txt`, builds `frontend/dist` if missing, starts `app.py`, and opens `http://127.0.0.1:8000`.
-
-### Option A — Interactive Web Application
+### Web Application (11-Screen Interactive UI)
 ```bash
 python app.py
 ```
-Open `http://127.0.0.1:8000` in your browser.
+Open **http://127.0.0.1:8000** in your browser.
+- **Screens:** `Workspace` (7-petal flower & upload), `JD Library` (5 sample JDs + custom JD CRUD), `Job description` (highlighted text & Required/Preferred toggle), `Resumes` (batch upload & 6-step dots), `Ranking` (candidate-specific 7-petal flowers & 100-tick bars), `Evidence ledger`, `Score breakdown` (9-step Screening Trace), `Compare`, `Heatmap`, `Review center`, and `History` (CSV/JSON downloads).
 
-### Option B — CLI Screening & TF-IDF Baseline Comparison
+### CLI Screening & TF-IDF Baseline Comparison
 ```bash
 python evaluate.py --jd data/job_description.txt --resumes data/sample_resumes --out outputs
 ```
-This screens all resumes in `data/sample_resumes/`, prints the ranked table alongside a TF-IDF baseline, and writes `outputs/ranked.csv` and `outputs/ranked.json`.
+Screens all resumes in `data/sample_resumes/`, prints the ranked table alongside a TF-IDF baseline, and writes `outputs/ranked.csv` and `outputs/ranked.json`.
 
-### Frontend development mode
-Run `python app.py` in one terminal and `cd frontend && npm run dev` in another, then open `http://localhost:5173` (API calls are proxied to port 8000).
-
-### Where files are written
-- `outputs/ranked.csv`, `outputs/ranked.json`: written by `evaluate.py`
-- `outputs/uploaded_resumes/`, `outputs/jd_library.json`: written by the web app, ignored by Git
+### Frontend Development Mode
+Run `python app.py` in one terminal and `cd frontend && npm run dev` in another, then open `http://localhost:5173` (API calls are proxied to port `8000`).
 
 ---
 
-## 8. Sample Output (12 Synthetic Resumes — Junior ML Engineer)
+## 8. Sample Inputs & Verified Output
+
+### Sample Job Description (`data/job_description.txt`)
+- **Role:** Junior ML Engineer
+- **Required Skills (50 pts):** `Python`, `Machine Learning`, `Scikit-learn`, `PyTorch`, `SQL`, `Git`
+- **Preferred Skills (10 pts):** `FastAPI`, `Docker`, `NLP`, `MLflow`
+- **Experience (10 pts):** At least 1 year of relevant ML/data/software experience
+- **Education (5 pts):** Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field
+- **Semantic Relevance (25 pts):** Passage-level cosine similarity across JD requirements
+
+### Sample Output (12 Synthetic Resumes — `evaluate.py`)
 
 | Rank | ID | Total | Required (50) | Preferred (10) | Semantic (25) | Exp (10) | Edu (5) | TF-IDF | Status |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -161,23 +212,34 @@ Run `python app.py` in one terminal and `cd frontend && npm run dev` in another,
 | - | `C-011` | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0000 | `failed` (scanned PDF) |
 | - | `C-012` | 0.00 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0000 | `failed` (corrupted DOCX) |
 
-Notice how the **TF-IDF baseline** ranks the keyword-stuffed `C-004` (`0.2072`) above `C-008` (`0.1748`) and `C-003` (`0.1814`), whereas SHARINGAN penalizes unlisted-only skills and missing experience.
+Notice how the **TF-IDF baseline** ranks the keyword-stuffed `C-004` (`0.2072`) above `C-008` (`0.1748`) and `C-003` (`0.1814`), whereas SHARINGAN penalizes unlisted-only skills (`0.7` credit) and missing experience (`0.0`).
 
 ---
 
-## 9. NLP Model Choice, LLM Role & Tradeoffs
+## 9. Scoring Methodology, NLP Model & Tradeoffs
 
-- **Is an LLM used?** **No external LLM or paid API key is required.** SHARINGAN intentionally uses a local sentence-embedding model (`sentence-transformers/all-MiniLM-L6-v2`) paired with deterministic Python extraction, negation checks, and transparent scoring—avoiding LLM hallucinations, latency, and API key barriers for evaluators.
-- **Why `all-MiniLM-L6-v2`?** Fast, lightweight (384-d), runs locally without API keys, and captures sentence-level semantic similarity across paraphrased project descriptions.
-- **Why passage-level instead of full-resume embeddings?** `all-MiniLM-L6-v2` truncates inputs at 256 word pieces; embedding individual resume passages preserves evidence from every section and allows exact passage attribution.
-- **Why not rely on embeddings alone?** Embeddings cannot reliably distinguish `Java` vs `JavaScript`, `Podman` vs `Docker`, or `"No experience with Docker"` vs `"Docker experience"`. Deterministic matching + negation checks handle qualification proof, while embeddings provide semantic context.
+Full formulas and worked examples are documented in [SCORING_METHODOLOGY.md](SCORING_METHODOLOGY.md).
+
+| Component | Weight | Scoring Rule |
+|---|---:|---|
+| **Required Skills** | 50 | Average credit (`1.0` Demonstrated in projects/work, `0.7` Listed only, `0.0` Related/Not found) |
+| **Preferred Skills** | 10 | Same evidence-based credit across preferred skills |
+| **Semantic Relevance** | 25 | Mean normalized passage cosine similarity: `clip((cos - 0.20) / 0.50, 0, 1) * 25` |
+| **Experience** | 10 | `min(documented_relevant_years / required_years, 1) * 10` (overlapping dates merged; unrelated roles = `0`) |
+| **Education** | 5 | Stated degree requirement match (supports `Bachelor's or Master's` OR-logic; never uses institution prestige) |
+
+### NLP Model Choice, LLM Role & Tradeoffs
+- **Is an LLM used?** **No external LLM or paid API key is used.** SHARINGAN pairs local `sentence-transformers/all-MiniLM-L6-v2` embeddings with deterministic Python extraction, negation checks, and transparent scoring—avoiding LLM hallucinations, external API latency, and paid credential barriers for evaluators.
+- **Why `all-MiniLM-L6-v2`?** Fast, lightweight (`384-d`), runs 100% locally, and captures sentence-level semantic similarity across paraphrased project descriptions.
+- **Why passage-level instead of full-resume embeddings?** `all-MiniLM-L6-v2` truncates inputs at 256 word pieces; embedding individual resume passages preserves evidence from every section and allows exact quote attribution.
+- **Why not rely on embeddings alone?** Embeddings cannot reliably separate `Java` vs `JavaScript`, `Podman` vs `Docker`, or `"No experience with Docker"` vs `"Docker experience"`. Deterministic matching + negation checks handle qualification proof, while embeddings provide semantic relevance.
 
 ---
 
-## 10. Responsible AI & Transparency
+## 10. Explainability & Responsible AI
 
-- Protected attributes (gender, age, religion, caste, photos, institution prestige) are never scored.
-- Personal identifiers (name header, email, phone, URLs) are redacted prior to scoring.
+- Protected attributes (gender, age, religion, caste, photographs, institution prestige) are never scored.
+- Personal identifiers (leading name header, email, phone, URLs) are redacted prior to scoring (`test_name_swap_invariance`).
 - Failed/scanned/corrupted documents are **never** silently given a `0` rejection; they remain unranked and surface in the **Review Center**.
 - Missing evidence does not prove lack of a skill; human review is required before any hiring decision.
 
@@ -185,15 +247,15 @@ Notice how the **TF-IDF baseline** ranks the keyword-stuffed `C-004` (`0.2072`) 
 
 ## 11. Testing
 
-Run the automated test suite:
+Run the full automated test suite:
 ```bash
 python -m pytest -v
 ```
-Tests cover PDF/DOCX/TXT parsing, corrupted/scanned files, `Java` vs `JavaScript`, negation handling, experience date extraction, end-to-end scoring & ranking, CSV/JSON exports, and name-swap invariance.
+All **48 tests** pass, covering ONNX/384-d embeddings, PDF/DOCX/TXT parsing, corrupted/scanned files, `Java` vs `JavaScript`, clause-level negation, overlapping & unrelated experience, date formats, degree OR-logic & false-positive prevention, keyword-stuffing penalty, comparison driver explanations, evidence grounding, CSV/JSON consistency, name-swap invariance, and multi-JD isolation.
 
 ---
 
 ## 12. Limitations & Future Improvements
 
-- **Current limitations:** No OCR for scanned PDFs; heuristic section segmentation can be confused by complex multi-column layouts; skill credit does not measure depth/seniority.
-- **Future improvements:** Optional local OCR (`pytesseract`) for scanned PDFs, configurable skill taxonomy editor in the UI, and persistent run history storage.
+- **Current limitations:** No OCR for image-only/scanned PDFs; heuristic section segmentation can be confused by complex multi-column layouts; skill credit does not measure depth/seniority; PII redaction is heuristic.
+- **Future improvements:** Optional local OCR (`pytesseract`) for scanned PDFs, configurable skill taxonomy editor in the UI, and optional local LLM integration for custom JD structuring with strict source-text validation.

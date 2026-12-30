@@ -7,6 +7,7 @@ interface Props {
   jd?: JobDescription
   size?: number
   showLabels?: boolean
+  fullGlow?: boolean
   selectedPetalId?: string | null
   onSelectPetal?: (petal: PetalDatum) => void
 }
@@ -27,6 +28,7 @@ export const SharinganBloom: React.FC<Props> = ({
   jd,
   size = 280,
   showLabels = false,
+  fullGlow = false,
   selectedPetalId = null,
   onSelectPetal,
 }) => {
@@ -57,17 +59,18 @@ export const SharinganBloom: React.FC<Props> = ({
         </filter>
 
         {petals.map((p) => {
+          const tier = fullGlow ? 'strong' : p.tier
           const baseOpacity =
-            p.tier === 'strong'
+            tier === 'strong'
               ? 0.92
-              : p.tier === 'partial'
+              : tier === 'partial'
               ? 0.62
-              : p.tier === 'weak'
+              : tier === 'weak'
               ? 0.34
               : 0.16
-          const innerColor = p.tier === 'missing' ? '#24242B' : '#D64B75'
-          const midColor = p.tier === 'missing' ? '#1E1E24' : '#F27D3B'
-          const rimColor = p.tier === 'missing' ? '#2A2A32' : '#F5B041'
+          const innerColor = tier === 'missing' ? '#24242B' : '#D64B75'
+          const midColor = tier === 'missing' ? '#1E1E24' : '#F27D3B'
+          const rimColor = tier === 'missing' ? '#2A2A32' : '#F5B041'
           return (
             <radialGradient
               key={p.id}
@@ -87,9 +90,10 @@ export const SharinganBloom: React.FC<Props> = ({
       {petals.map((petal) => {
         const angleDeg = (petal.index * 360) / 7 - 90
         const isSelected = selectedPetalId === petal.id
-        const isMissing = petal.tier === 'missing'
-        const isWeak = petal.tier === 'weak'
-        const isPartial = petal.tier === 'partial'
+        const displayTier = fullGlow ? 'strong' : petal.tier
+        const isMissing = displayTier === 'missing'
+        const isWeak = displayTier === 'weak'
+        const isPartial = displayTier === 'partial'
 
         // Particle brightness & count scale with evidence strength
         const activeDots = isMissing

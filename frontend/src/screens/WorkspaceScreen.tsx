@@ -180,6 +180,7 @@ export const WorkspaceScreen: React.FC<Props> = ({
             jd={jd}
             size={300}
             showLabels
+            fullGlow
             selectedPetalId={selectedPetal?.id || null}
             onSelectPetal={(p) => topCandidate && setSelectedPetal(p)}
           />

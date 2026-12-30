@@ -159,6 +159,10 @@ export const App: React.FC = () => {
             screening={screening}
             onRunScreen={handleRunScreen}
             onUploadFiles={handleUploadFiles}
+            onSelectJD={async (jdId, runId, nextScreen) => {
+              await postJson('/api/jds/select', { jd_id: jdId, run_id: runId })
+              if (nextScreen) setScreen(nextScreen)
+            }}
             onNavigate={setScreen}
           />
         )}

@@ -182,6 +182,54 @@ def compare_candidates(a: CandidateResult, b: CandidateResult) -> dict[str, Any]
     )
 
     total_diff = round(a.score.total - b.score.total, 2)
+    component_diffs = {
+        "required": round(a.score.required_skills - b.score.required_skills, 2),
+        "preferred": round(a.score.preferred_skills - b.score.preferred_skills, 2),
+        "semantic": sem_delta,
+        "experience": exp_delta,
+        "education": edu_delta,
+    }
+    labels = {
+        "required": "Required Skills",
+        "preferred": "Preferred Skills",
+        "semantic": "Semantic Relevance",
+        "experience": "Experience",
+        "education": "Education",
+    }
+
+    # Orient positive/negative drivers relative to the higher-scoring candidate (None on tie)
+    sign = 1.0 if total_diff >= 0 else -1.0
+    winner_id = None if total_diff == 0 else (a.candidate_id if total_diff > 0 else b.candidate_id)
+    loser_id = None if total_diff == 0 else (b.candidate_id if total_diff > 0 else a.candidate_id)
+
+    positive_drivers = sorted(
+        [
+            {"component": labels[k], "delta": round(v * sign, 2)}
+            for k, v in component_diffs.items()
+            if round(v * sign, 2) > 0
+        ],
+        key=lambda x: -x["delta"],
+    )
+    negative_drivers = sorted(
+        [
+            {"component": labels[k], "delta": round(v * sign, 2)}
+            for k, v in component_diffs.items()
+            if round(v * sign, 2) < 0
+        ],
+        key=lambda x: x["delta"],
+    )
+
+    if total_diff == 0:
+        headline_reason = f"{a.candidate_id} and {b.candidate_id} have identical total scores ({a.score.total})."
+    elif positive_drivers:
+        top = positive_drivers[0]
+        headline_reason = (
+            f"{winner_id} leads {loser_id} by {abs(total_diff):g} pts, driven primarily by "
+            f"{top['component']} (+{top['delta']:g} pts)."
+        )
+    else:
+        headline_reason = f"{winner_id} and {loser_id} differ by {abs(total_diff):g} pts."
+
     return {
         "candidate_a": a.candidate_id,
         "candidate_b": b.candidate_id,
@@ -190,12 +238,11 @@ def compare_candidates(a: CandidateResult, b: CandidateResult) -> dict[str, Any]
         "a_total": a.score.total,
         "b_total": b.score.total,
         "total_diff": total_diff,
-        "component_diffs": {
-            "required": round(a.score.required_skills - b.score.required_skills, 2),
-            "preferred": round(a.score.preferred_skills - b.score.preferred_skills, 2),
-            "semantic": sem_delta,
-            "experience": exp_delta,
-            "education": edu_delta,
-        },
+        "winner_id": winner_id,
+        "loser_id": loser_id,
+        "headline_reason": headline_reason,
+        "positive_drivers": positive_drivers,
+        "negative_drivers": negative_drivers,
+        "component_diffs": component_diffs,
         "rows": rows,
     }

@@ -50,18 +50,35 @@ def _education_matches(education_found: list[str], requirement: str | None) -> b
         return False
 
     req_low = requirement.lower()
-    joined = " ".join(education_found).lower()
+    raw_joined = " ".join(education_found)
 
-    bachelor_tokens = ("bachelor", "b.tech", "btech", "b.e", "be ", "b.sc", "bsc", "b.s", "bs ")
-    master_tokens = ("master", "m.tech", "mtech", "m.sc", "msc", "m.s", "ms ", "mca", "ph.d", "phd", "m.e")
+    has_bachelor = bool(
+        re.search(
+            r"(?i:\b(?:bachelor(?:'s)?|b\.?\s*tech|b\.?\s*sc)\b|\b(?:b\.\s*e|b\.\s*s)\.)"
+            r"|\b(?:B\.E|B\.S)\b"
+            r"|\b(?:BE|BS)\b(?=\s*(?:\(|[-,]|\s+in\s+[A-Z]|\s+(?:CSE|AI|IT|ECE|CS|DS|Computer|Data|Artificial|Machine|Math|Engineering|Science)\b))",
+            raw_joined,
+        )
+    )
+    has_master_or_phd = bool(
+        re.search(
+            r"(?i:\b(?:master(?:'s)?|m\.?\s*tech|m\.?\s*sc|m\.?\s*c\.?\s*a|ph\.?\s*d)\b|\b(?:m\.\s*e|m\.\s*s)\.)"
+            r"|\b(?:M\.E|M\.S)\b"
+            r"|\b(?:MS|ME)\b(?=\s*(?:\(|[-,]|\s+in\s+[A-Z]|\s+(?:CSE|AI|IT|ECE|CS|DS|Computer|Data|Artificial|Machine|Math|Engineering|Science)\b))",
+            raw_joined,
+        )
+    )
 
-    has_bachelor_or_higher = any(t in joined for t in (*bachelor_tokens, *master_tokens))
-    has_master_or_higher = any(t in joined for t in master_tokens)
+    wants_bachelor = bool(re.search(r"\b(?:bachelor|b\.?\s*tech|b\.?\s*e|b\.?\s*s)\b", req_low))
+    wants_master = bool(re.search(r"\b(?:master|m\.?\s*tech|m\.?\s*s|ph\.?\s*d|phd)\b", req_low))
 
-    if any(t in req_low for t in ("master", "m.tech", "m.s", "ph.d", "phd")):
-        return has_master_or_higher
-    if any(t in req_low for t in ("bachelor", "b.tech", "b.e", "b.s")):
-        return has_bachelor_or_higher
+    # Preserve OR condition (e.g., "Bachelor's or Master's degree")
+    if wants_bachelor and wants_master:
+        return has_bachelor or has_master_or_phd
+    if wants_master:
+        return has_master_or_phd
+    if wants_bachelor:
+        return has_bachelor or has_master_or_phd
     return bool(education_found)
 
 

@@ -144,7 +144,17 @@ export const App: React.FC = () => {
         </div>
 
         <div className="sidebar-footer">
-          Synthetic sample data.
+          {(state.result_source && state.result_source !== 'none'
+            ? state.result_source
+            : state.staged_source) === 'uploaded'
+            ? 'Recruiter-uploaded resumes.'
+            : (state.result_source && state.result_source !== 'none'
+                ? state.result_source
+                : state.staged_source) === 'samples'
+            ? 'Synthetic sample data.'
+            : state.result_source === 'unknown'
+            ? 'Mixed or unknown resume source.'
+            : 'No active resume batch.'}
           <br />
           Relevance to this job, not a prediction of performance.
         </div>
@@ -258,6 +268,11 @@ export const App: React.FC = () => {
           <RankingScreen
             candidates={state.candidates}
             jd={state.job_description}
+            stagedSource={
+              state.result_source && state.result_source !== 'none'
+                ? state.result_source
+                : state.staged_source
+            }
             failedCount={state.audit.failed_count}
             onSelectCandidate={(id, next) => {
               setSelectedCandidateId(id)

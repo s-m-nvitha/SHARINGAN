@@ -10,13 +10,16 @@ import pandas as pd
 import pytest
 
 from sharingan.embeddings import EmbeddingEngine
+from sharingan.explanations import compare_candidates
 from sharingan.exporter import export_csv, export_json
 from sharingan.extractor import extract_education, extract_experience_years, segment_sections
 from sharingan.jd_library import JDLibrary
 from sharingan.jd_processor import load_skills_taxonomy, process_job_description
 from sharingan.matcher import is_negated_mention
+from sharingan.models import CandidateResult, ScoreBreakdown
 from sharingan.parser import parse_resume
 from sharingan.pipeline import run_screening
+from sharingan.scorer import _education_matches
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -339,3 +342,113 @@ def test_more_negation_forms() -> None:
     assert not is_negated_mention("No experience with Java, but 3 years of Python", "Python")
 
 
+def test_compare_explanation_positive_and_negative_drivers() -> None:
+    cand_a = CandidateResult(
+        candidate_id="C-A",
+        filename="a.pdf",
+        rank=1,
+        score=ScoreBreakdown(
+            required_skills=40.0,
+            preferred_skills=10.0,
+            semantic_relevance=10.0,
+            experience=10.0,
+            education=5.0,
+            total=75.0,
+        ),
+    )
+    cand_b = CandidateResult(
+        candidate_id="C-B",
+        filename="b.pdf",
+        rank=2,
+        score=ScoreBreakdown(
+            required_skills=40.0,
+            preferred_skills=0.0,
+            semantic_relevance=18.0,
+            experience=5.0,
+            education=5.0,
+            total=68.0,
+        ),
+    )
+    comp = compare_candidates(cand_a, cand_b)
+    assert comp["winner_id"] == "C-A"
+    assert comp["total_diff"] == 7.0
+    pos_names = [d["component"] for d in comp["positive_drivers"]]
+    neg_names = [d["component"] for d in comp["negative_drivers"]]
+    assert pos_names == ["Preferred Skills", "Experience"]
+    assert neg_names == ["Semantic Relevance"]
+    assert "Preferred Skills" in comp["headline_reason"]
+    assert "Semantic Relevance" not in comp["headline_reason"]
+
+    # Tie handling (with offsetting component differences)
+    cand_tie = CandidateResult(
+        candidate_id="C-T",
+        filename="t.pdf",
+        rank=2,
+        score=ScoreBreakdown(
+            required_skills=50.0,
+            preferred_skills=0.0,
+            semantic_relevance=10.0,
+            experience=10.0,
+            education=5.0,
+            total=75.0,
+        ),
+    )
+    tie = compare_candidates(cand_a, cand_tie)
+    assert tie["total_diff"] == 0.0
+    assert tie["winner_id"] is None
+    assert tie["loser_id"] is None
+    assert "identical" in tie["headline_reason"].lower()
+    assert len(tie["positive_drivers"]) > 0 and len(tie["negative_drivers"]) > 0
+
+
+@pytest.mark.parametrize(
+    "degree",
+    [
+        "BE CSE",
+        "BE - Artificial Intelligence",
+        "BE, Computer Science",
+        "B.E. Computer Science",
+        "B.Tech in CSE",
+        "B.Sc in Physics",
+        "BS in Mathematics",
+        "ME in Software",
+        "M.E. (AI)",
+        "MS in Data Science",
+        "M.Tech in ML",
+        "M.Sc in Statistics",
+        "MCA",
+        "Ph.D. in Computer Science",
+    ],
+)
+def test_education_or_condition_and_all_degree_variants(degree: str) -> None:
+    found, _ = extract_education({"education": [degree]}, degree)
+    assert found, f"Failed to extract degree: {degree}"
+    assert _education_matches(found, "Bachelor's or Master's degree in Computer Science, AI, or Machine Learning.")
+
+
+def test_project_dates_not_counted_as_employment_and_present_date() -> None:
+    # Dates inside PROJECTS must not count as formal employment duration
+    sec_proj_only = segment_sections(
+        "PROJECTS\n"
+        "Churn Predictor (Jan 2023 - Dec 2024)\n"
+        "- Built Python and Scikit-learn models.\n"
+    )
+    proj_years, _ = extract_experience_years(sec_proj_only, SKILLS_UNDER_TEST)
+    assert proj_years is None
+
+    # "Jan 2024 – Present" with en-dash must resolve to >= 1.0 years
+    sec_present = segment_sections(
+        "EXPERIENCE\n"
+        "ML Engineer, Acme (Jan 2024 – Present)\n"
+        "- Built Python and PyTorch pipelines.\n"
+    )
+    present_years, _ = extract_experience_years(sec_present, SKILLS_UNDER_TEST)
+    assert present_years is not None and present_years >= 1.0
+
+
+@pytest.mark.parametrize("text", ["MS Excel", "20 ms latency", "I want to be a developer."])
+def test_ordinary_phrases_rejected_by_education_extraction_and_matcher(text: str) -> None:
+    found, _ = extract_education({}, text)
+    assert found == []
+    assert _education_matches(found, "Bachelor's or Master's degree in Computer Science, AI, or Machine Learning.") is False
+    assert _education_matches([text], "Master's degree in Computer Science") is False

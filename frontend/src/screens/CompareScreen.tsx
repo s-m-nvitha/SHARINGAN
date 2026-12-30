@@ -118,17 +118,24 @@ export const CompareScreen: React.FC<Props> = ({
 
         <div className="card">
           <div className="card-label">
-            <span>Weight Sensitivity Check</span>
+            <span>Ranking Difference Summary</span>
           </div>
-          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55 }}>
-            {Math.abs(data.total_diff) < 3
-              ? `Close margin (${Math.abs(data.total_diff)} pts): small weight changes could swap these ranks. Inspect both ledgers.`
-              : `Clear ${Math.abs(data.total_diff)}-point separation driven primarily by ${
-                  Math.abs(data.component_diffs.required) >= Math.abs(data.component_diffs.semantic)
-                    ? 'required skill evidence'
-                    : 'semantic passage alignment'
-                }.`}
+          <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.55 }}>
+            {data.headline_reason ||
+              `${candA.candidate_id} and ${candB.candidate_id} differ by ${Math.abs(data.total_diff)} pts.`}
           </p>
+          {data.positive_drivers && data.positive_drivers.length > 0 && (
+            <div style={{ fontSize: 12, color: 'var(--gold)', marginBottom: 4 }}>
+              {data.winner_id ? `Helped ${data.winner_id}` : `Component advantages for ${candA.candidate_id}`}:{' '}
+              {data.positive_drivers.map((d) => `${d.component} (+${d.delta})`).join(' · ')}
+            </div>
+          )}
+          {data.negative_drivers && data.negative_drivers.length > 0 && (
+            <div style={{ fontSize: 12, color: 'var(--coral)' }}>
+              {data.loser_id ? `Favoured ${data.loser_id}` : `Component advantages for ${candB.candidate_id}`}:{' '}
+              {data.negative_drivers.map((d) => `${d.component} (${d.delta})`).join(' · ')}
+            </div>
+          )}
         </div>
       </div>
 

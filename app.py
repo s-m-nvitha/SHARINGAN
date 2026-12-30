@@ -103,6 +103,7 @@ class AppState:
             audit=res["audit"],
         )
         res["candidates_data"] = candidates_data
+        res["source"] = self.staged_source
         self.last_result = res
         self.active_run_id = run_rec["run_id"]
 
@@ -146,6 +147,7 @@ class AppState:
                 "jd_library": self.library.list_summaries(),
                 "job_description": self.jd.to_dict(),
                 "staged_source": self.staged_source,
+                "result_source": res.get("source", "unknown") if res else "none",
                 "staged_files": staged_entries,
                 "candidates": candidates_data,
                 "heatmap": heatmap,
@@ -307,6 +309,38 @@ class SharinganHandler(BaseHTTPRequestHandler):
                             "note": f"{id_a}: {ea['status'] if ea else 'not_found'} vs {id_b}: {eb['status'] if eb else 'not_found'}",
                         }
                     )
+                comp_diffs = {
+                    "required": round(sa["required_skills"] - sb["required_skills"], 2),
+                    "preferred": round(sa["preferred_skills"] - sb["preferred_skills"], 2),
+                    "semantic": round(sa["semantic_relevance"] - sb["semantic_relevance"], 2),
+                    "experience": round(sa["experience"] - sb["experience"], 2),
+                    "education": round(sa["education"] - sb["education"], 2),
+                }
+                total_diff = round(sa["total"] - sb["total"], 2)
+                sign = 1.0 if total_diff >= 0 else -1.0
+                winner_id = None if total_diff == 0 else (id_a if total_diff > 0 else id_b)
+                loser_id = None if total_diff == 0 else (id_b if total_diff > 0 else id_a)
+                labels = {
+                    "required": "Required Skills",
+                    "preferred": "Preferred Skills",
+                    "semantic": "Semantic Relevance",
+                    "experience": "Experience",
+                    "education": "Education",
+                }
+                pos_drivers = sorted(
+                    [{"component": labels[k], "delta": round(v * sign, 2)} for k, v in comp_diffs.items() if round(v * sign, 2) > 0],
+                    key=lambda x: -x["delta"],
+                )
+                neg_drivers = sorted(
+                    [{"component": labels[k], "delta": round(v * sign, 2)} for k, v in comp_diffs.items() if round(v * sign, 2) < 0],
+                    key=lambda x: x["delta"],
+                )
+                if total_diff == 0:
+                    headline = f"{id_a} and {id_b} have identical total scores ({sa['total']})."
+                elif pos_drivers:
+                    headline = f"{winner_id} leads {loser_id} by {abs(total_diff):g} pts, driven primarily by {pos_drivers[0]['component']} (+{pos_drivers[0]['delta']:g} pts)."
+                else:
+                    headline = f"{winner_id} and {loser_id} differ by {abs(total_diff):g} pts."
                 self._send_json(
                     {
                         "candidate_a": id_a,
@@ -315,14 +349,13 @@ class SharinganHandler(BaseHTTPRequestHandler):
                         "b_rank": cb["rank"],
                         "a_total": sa["total"],
                         "b_total": sb["total"],
-                        "total_diff": round(sa["total"] - sb["total"], 2),
-                        "component_diffs": {
-                            "required": round(sa["required_skills"] - sb["required_skills"], 2),
-                            "preferred": round(sa["preferred_skills"] - sb["preferred_skills"], 2),
-                            "semantic": round(sa["semantic_relevance"] - sb["semantic_relevance"], 2),
-                            "experience": round(sa["experience"] - sb["experience"], 2),
-                            "education": round(sa["education"] - sb["education"], 2),
-                        },
+                        "total_diff": total_diff,
+                        "winner_id": winner_id,
+                        "loser_id": loser_id,
+                        "headline_reason": headline,
+                        "positive_drivers": pos_drivers,
+                        "negative_drivers": neg_drivers,
+                        "component_diffs": comp_diffs,
                         "rows": rows,
                     }
                 )

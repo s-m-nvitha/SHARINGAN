@@ -86,7 +86,8 @@ DEGREE_LINE_RE = re.compile(
     r"(?i:\b(?:bachelor(?:'s)?|master(?:'s)?|b\.?\s*tech|m\.?\s*tech|b\.?\s*sc|m\.?\s*sc|m\.?\s*c\.?\s*a|ph\.?\s*d)\b)"
     r"|(?i:\b(?:b\.\s*e|b\.\s*s|m\.\s*e|m\.\s*s)\.)"
     r"|\b(?:B\.E|B\.S|M\.E|M\.S)\b"
-    r"|\b(?:BE|BS|MS|ME)\b(?=\s*(?:\(|,?\s+in\s+[A-Z]))",
+    # Undotted BE/BS/MS/ME only when capitalised and followed by degree punctuation, "in <Field>", or a specialization
+    r"|\b(?:BE|BS|MS|ME)\b(?=\s*(?:\(|[-,]|\s+in\s+[A-Z]|\s+(?:CSE|AI|IT|ECE|CS|DS|Computer|Data|Artificial|Machine|Math|Engineering|Science)\b))",
 )
 
 TECH_RELEVANCE_TOKENS = {

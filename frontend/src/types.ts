@@ -185,6 +185,7 @@ export interface AppStatePayload {
   jd_library: JDLibraryEntry[]
   job_description: JobDescription
   staged_source?: 'samples' | 'uploaded' | 'none'
+  result_source?: 'samples' | 'uploaded' | 'unknown' | 'none'
   staged_files: StagedFileEntry[]
   candidates: CandidateResult[]
   heatmap: HeatmapData
@@ -201,6 +202,11 @@ export interface ComparePayload {
   a_total: number
   b_total: number
   total_diff: number
+  winner_id?: string | null
+  loser_id?: string | null
+  headline_reason?: string
+  positive_drivers?: Array<{ component: string; delta: number }>
+  negative_drivers?: Array<{ component: string; delta: number }>
   component_diffs: {
     required: number
     preferred: number

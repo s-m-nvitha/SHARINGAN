@@ -55,7 +55,21 @@ export const HistoryExportScreen: React.FC<Props> = ({ state }) => {
 
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="card-label">
-          <span>Current Run · {state.model_name} ({state.model_backend})</span>
+          <span>
+            Current Run ·{' '}
+            {(state.result_source && state.result_source !== 'none'
+              ? state.result_source
+              : state.staged_source) === 'uploaded'
+              ? 'Recruiter-uploaded resumes'
+              : (state.result_source && state.result_source !== 'none'
+                  ? state.result_source
+                  : state.staged_source) === 'samples'
+              ? 'Synthetic sample data'
+              : state.result_source === 'unknown'
+              ? 'Mixed or unknown source'
+              : 'No active batch'}{' '}
+            · {state.model_name} ({state.model_backend})
+          </span>
         </div>
         <div className="serif" style={{ fontSize: 28, marginBottom: 18 }}>
           {jd.title}

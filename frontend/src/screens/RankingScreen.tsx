@@ -8,6 +8,7 @@ import { PetalDatum } from '../utils/petalData'
 interface Props {
   candidates: CandidateResult[]
   jd: JobDescription
+  stagedSource?: 'samples' | 'uploaded' | 'unknown' | 'none'
   failedCount: number
   onSelectCandidate: (id: string, nextScreen: ScreenId) => void
   onCompareTop2: (a: string, b: string) => void
@@ -16,6 +17,7 @@ interface Props {
 export const RankingScreen: React.FC<Props> = ({
   candidates,
   jd,
+  stagedSource,
   failedCount,
   onSelectCandidate,
   onCompareTop2,
@@ -48,8 +50,16 @@ export const RankingScreen: React.FC<Props> = ({
         <div>
           <h1 className="page-title">Candidate ranking</h1>
           <p className="page-sub">
-            {jd.title} · {candidates.filter((c) => c.rank !== null).length} ranked · {failedCount}{' '}
-            files could not be read · click any flower petal to inspect category evidence
+            {jd.title} ·{' '}
+            {stagedSource === 'uploaded'
+              ? 'Recruiter-uploaded resumes'
+              : stagedSource === 'samples'
+              ? 'Synthetic sample data'
+              : stagedSource === 'unknown'
+              ? 'Mixed or unknown source'
+              : 'No active batch'}{' '}
+            · {candidates.filter((c) => c.rank !== null).length} ranked · {failedCount} files
+            could not be read · click any flower petal to inspect category evidence
           </p>
         </div>
         <div className="header-actions">

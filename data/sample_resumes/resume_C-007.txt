@@ -1,0 +1,9 @@
+Karthik Menon
+EXPERIENCE
+Data Analyst, RetailMetrics
+- Built Python ETL jobs and Scikit-learn regression models.
+- Queried SQL databases and tracked code with Git.
+PROJECTS
+- Sentiment analysis NLP notebook using PyTorch.
+EDUCATION
+B.Tech in Computer Science

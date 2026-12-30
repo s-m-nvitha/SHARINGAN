@@ -1,0 +1,8 @@
+Vikram Singh
+vikram.singh@example.com
+SUMMARY
+Passionate fresher looking for opportunities.
+SKILLS
+Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis
+EDUCATION
+B.Tech in Information Technology

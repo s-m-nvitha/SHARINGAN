@@ -1,0 +1,10 @@
+Meera Iyer
+EXPERIENCE
+Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)
+- Built web frontends using JavaScript and Node.js.
+- Wrote SQL queries for reporting dashboards.
+- Note: No experience with Docker or PyTorch yet.
+SKILLS
+JavaScript, SQL, Git, Python
+EDUCATION
+B.E. in Computer Science

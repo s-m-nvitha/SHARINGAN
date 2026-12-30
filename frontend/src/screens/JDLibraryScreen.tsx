@@ -62,6 +62,7 @@ export const JDLibraryScreen: React.FC<Props> = ({
     setDepartment(entry.department)
     setRawText(entry.raw_text)
     setMode('edit')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleUploadJDFile = async (file: File) => {

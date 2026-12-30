@@ -27,6 +27,13 @@ Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
 
 ---
 
+## Detailed Demo Video
+
+Watch the complete walkthrough of SHARINGAN, demonstrating the resume screening workflow, candidate ranking, explainable scoring, evidence review, and export functionality.
+
+[▶ Watch SHARINGAN – Detailed Demo](https://youtu.be/0aB7eWsWfUY)
+---
+
 ## 2. End-to-End Architecture & Workflow
 
 ![SHARINGAN End-to-End System Workflow](docs/architecture_workflow.jpg)

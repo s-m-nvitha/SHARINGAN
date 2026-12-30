@@ -5,12 +5,12 @@
 **Explainable AI-Powered Resume Screening Agent**  
 *Agentic AI • Talent Intelligence • Smart Recruitment*
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![NLP](https://img.shields.io/badge/Model-all--MiniLM--L6--v2-F5A623?style=flat-square)](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 [![Runtime](https://img.shields.io/badge/Inference-PyTorch%20%2B%20ONNX%20Runtime-005CED?style=flat-square)](https://onnxruntime.ai/)
 [![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Tests](https://img.shields.io/badge/Pytest-48%20Passed-2EA44F?style=flat-square)](tests/test_sharingan.py)
-[![API](https://img.shields.io/badge/Paid%20APIs-None%20Required-8E8E98?style=flat-square)](#-9-nlp-model-choice-llm-role--tradeoffs)
+[![Tests](https://img.shields.io/badge/Pytest-51%20Passed-2EA44F?style=flat-square)](tests/)
+[![API](https://img.shields.io/badge/Paid%20APIs-None%20Required-8E8E98?style=flat-square)](#9-scoring-methodology-nlp-model--tradeoffs)
 
 Built for the **Rooman Technologies — Junior AI Research Associate (24-Hour AI Agent Challenge)**<br/>
 Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
@@ -43,7 +43,7 @@ Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
 
 ---
 
-## 3. Interface Showcase
+### Interface Showcase
 
 <table>
   <tr>
@@ -102,8 +102,8 @@ Traditional resume screening suffers from time-consuming manual review, brittle 
 |---|---:|---|
 | **Working end-to-end resume screening agent** | 30 | Parses PDF/DOCX/TXT, handles 10+ resumes in a single run, ranks with reasoning, exports CSV & JSON |
 | **Approach, NLP similarity & model choice** | 25 | Passage-level `all-MiniLM-L6-v2` (384-d) + deterministic skill/alias/negation matching + TF-IDF baseline |
-| **Code quality and organization** | 20 | Modular `sharingan/` package (`14` focused modules), typed dataclasses, `48` automated `pytest` tests |
-| **README clarity and reproducibility** | 15 | One-command `run.bat` / `run.sh`, pinned `requirements.txt`, `.env.example`, sample JD & 12 resumes |
+| **Code quality and organization** | 20 | Modular `sharingan/` package (`15` modules), typed dataclasses, `51` automated `pytest` tests across `6` test modules |
+| **README clarity and reproducibility** | 15 | One-command `run.bat` / `run.sh`, `requirements.txt`, `.env.example`, sample JD & 12 resumes |
 | **Tradeoff notes and reasoning** | 10 | Documented in Section 9 & [SCORING_METHODOLOGY.md](SCORING_METHODOLOGY.md) with honest limitations |
 
 ---
@@ -118,7 +118,7 @@ Traditional resume screening suffers from time-consuming manual review, brittle 
 | **ONNX Fallback** | `onnxruntime`, `tokenizers`, `huggingface-hub` | Microsoft-signed ONNX inference when PyTorch DLLs are restricted |
 | **Data & Math** | NumPy, Pandas, PyYAML | Vectorized cosine similarity, ranking tables, CSV/JSON export |
 | **Web Server & UI** | Python `ThreadingHTTPServer`, React 18, Vite, TypeScript | 11-screen interactive dark UI with zero external web frameworks |
-| **Testing** | Pytest | 48 automated unit & integration tests |
+| **Testing** | Pytest | 51 automated unit & integration tests across 6 modules |
 
 ---
 
@@ -149,10 +149,17 @@ SHARINGAN/
 │   ├── skills.yaml
 │   └── sample_resumes/    # 12 synthetic resumes (PDF, DOCX, TXT + edge cases)
 ├── docs/
-│   └── architecture_workflow.jpg
+│   ├── architecture_workflow.jpg
+│   └── images/            # Live UI screenshots embedded above
 ├── outputs/               # Generated ranked.csv and ranked.json
-├── tests/
-│   └── test_sharingan.py  # 48 automated tests
+├── tests/                 # 51 automated tests across 6 focused modules
+│   ├── conftest.py
+│   ├── test_parser.py
+│   ├── test_extractor.py
+│   ├── test_matching.py
+│   ├── test_scoring.py
+│   ├── test_ranking_and_exports.py
+│   └── test_jd_library.py
 ├── scripts/
 │   └── generate_sample_resumes.py
 ├── app.py                 # Web UI + REST API server
@@ -297,10 +304,12 @@ Full formulas and worked examples are documented in [SCORING_METHODOLOGY.md](SCO
 ## 11. Testing
 
 Run the full automated test suite:
+
 ```bash
 python -m pytest -v
 ```
-All **48 tests** pass, covering ONNX/384-d embeddings, PDF/DOCX/TXT parsing, corrupted/scanned files, `Java` vs `JavaScript`, clause-level negation, overlapping & unrelated experience, date formats, degree OR-logic & false-positive prevention, keyword-stuffing penalty, comparison driver explanations, evidence grounding, CSV/JSON consistency, name-swap invariance, and multi-JD isolation.
+
+All **51 tests** across `6` modular test files pass, covering ONNX/384-d embeddings, PDF/DOCX/TXT parsing, corrupted/scanned/empty files, `Java` vs `JavaScript`, clause-level negation, overlapping & unrelated experience, date formats, degree OR-logic & false-positive prevention, keyword-stuffing penalty, comparison driver explanations & ties, audit flagging, evidence grounding, CSV/JSON consistency, name-swap invariance, and multi-JD isolation.
 
 ---
 

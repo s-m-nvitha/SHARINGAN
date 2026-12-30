@@ -43,6 +43,55 @@ Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
 
 ---
 
+## 3. Interface Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_workspace.png" alt="SHARINGAN Workspace" width="100%"/>
+      <br/><br/>
+      <strong>Workspace &amp; Seven-Petal Flower</strong><br/>
+      Brand hero with the 7-petal evidence flower (Required, Preferred, Experience, Education, Projects, Tools &amp; Technologies, Semantic Relevance), active JD summary, dropzone, and recent screening runs.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_ranking.png" alt="Candidate Ranking" width="100%"/>
+      <br/><br/>
+      <strong>Candidate Ranking</strong><br/>
+      Ordered shortlist with candidate-specific 7-petal flowers, 100-tick segmented score bars (<code>50 / 10 / 25 / 10 / 5</code>), and human-review badges. Keyword-stuffed resumes are penalized by <code>0.7</code> listed-only credit.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_evidence_ledger.png" alt="Evidence Ledger" width="100%"/>
+      <br/><br/>
+      <strong>Evidence Ledger</strong><br/>
+      Links every job requirement to the exact resume passage, section, match type (<code>exact</code>, <code>alias</code>, <code>related</code>), and point contribution — eliminating black-box scoring.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_score_breakdown.png" alt="Score Breakdown" width="100%"/>
+      <br/><br/>
+      <strong>Score Breakdown &amp; 9-Step Trace</strong><br/>
+      Displays proportional component bars, exact math formulas, missing points, and a 9-step audit trace from raw input to final rank.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_compare.png" alt="Candidate Comparison" width="100%"/>
+      <br/><br/>
+      <strong>Pairwise Candidate Comparison</strong><br/>
+      Explains why Candidate A ranked above Candidate B with positive/negative component drivers and a row-by-row <code>&Delta; points</code> breakdown.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screen_heatmap.png" alt="Requirement Heatmap" width="100%"/>
+      <br/><br/>
+      <strong>Requirement Heatmap &amp; Review Center</strong><br/>
+      Bird's-eye matrix of all candidates vs. requirements (clickable for supporting quotes), paired with a dedicated <strong>Review Center</strong> so scanned or damaged files are never silently rejected.
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 3. Problem Statement & Challenge Alignment
 
 Traditional resume screening suffers from time-consuming manual review, brittle keyword matching that misses paraphrased skills (`sklearn` vs `Scikit-learn`, `torch` vs `PyTorch`), keyword stuffing, black-box AI scores, and silent failures on scanned or damaged documents.

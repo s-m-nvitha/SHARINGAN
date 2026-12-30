@@ -1,0 +1,3446 @@
+{
+  "project": "SHARINGAN",
+  "disclaimer": "Relevance scores reflect alignment with the configured job requirements and weights, not hiring probability or future performance. Human review is required.",
+  "job_description": {
+    "title": "Junior ML Engineer",
+    "required_skills": [
+      "Machine Learning",
+      "Scikit-learn",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Git"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Docker",
+      "MLflow",
+      "NLP"
+    ],
+    "required_experience_years": 1.0,
+    "education_requirement": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field"
+  },
+  "candidates": [
+    {
+      "candidate_id": "C-001",
+      "filename": "resume_C-001.pdf",
+      "rank": 1,
+      "score": {
+        "required_skills": 50.0,
+        "preferred_skills": 10.0,
+        "semantic_relevance": 10.99,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 85.99,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.4239,
+          "avg_normalized_similarity": 0.4395,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.25,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Junior ML Engineer with hands-on experience building supervised learning pipelines and APIs.",
+              "similarity": 0.729
+            },
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.Tech in Computer Science and Engineering, 2024",
+              "similarity": 0.5403
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "B.Tech in Computer Science and Engineering, 2024",
+              "similarity": 0.4188
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
+              "similarity": 0.3688
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Developed a sentence-transformer NLP document classifier.",
+              "similarity": 0.3342
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-001",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "ML Engineer Intern, QuantAI Labs (Jan 2025 - Mar 2026)",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.5104,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "ML"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.3702,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Scikit-learn"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.3756,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "PyTorch"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.3896,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Wrote SQL queries on PostgreSQL feature stores and tracked experiments in MLflow.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.4503,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Collaborated using Git and GitHub Actions CI/CD.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.6006,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Deployed inference endpoints with FastAPI and Docker containers.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.4587,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "FastAPI"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Deployed inference endpoints with FastAPI and Docker containers.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.5021,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "Docker"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Wrote SQL queries on PostgreSQL feature stores and tracked experiments in MLflow.",
+          "section": "experience",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.5338,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "MLflow"
+        },
+        {
+          "candidate_id": "C-001",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Developed a sentence-transformer NLP document classifier.",
+          "section": "projects",
+          "source": "resume_C-001.pdf",
+          "semantic_similarity": 0.6623,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "NLP"
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 643,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.25,
+      "education_found": [
+        "B.Tech in Computer Science and Engineering, 2024"
+      ],
+      "extracted_skills": [
+        "Machine Learning",
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git",
+        "FastAPI",
+        "Docker",
+        "MLflow",
+        "NLP"
+      ],
+      "sections": {
+        "summary": [
+          "[C-001]",
+          "[EMAIL] | [PHONE]",
+          "Junior ML Engineer with hands-on experience building supervised learning pipelines and APIs."
+        ],
+        "experience": [
+          "ML Engineer Intern, QuantAI Labs (Jan 2025 - Mar 2026)",
+          "- Built customer churn and fraud detection models in Python using Scikit-learn and PyTorch.",
+          "- Deployed inference endpoints with FastAPI and Docker containers.",
+          "- Wrote SQL queries on PostgreSQL feature stores and tracked experiments in MLflow.",
+          "- Collaborated using Git and GitHub Actions CI/CD."
+        ],
+        "projects": [
+          "- Developed a sentence-transformer NLP document classifier."
+        ],
+        "education": [
+          "B.Tech in Computer Science and Engineering, 2024"
+        ]
+      },
+      "explanation_summary": "Demonstrated Machine Learning, Scikit-learn, PyTorch.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-001.pdf"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "643 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "10 passages across summary, experience, projects, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.42"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "10 demonstrated, 0 listed, 0 related, 0 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "50 + 10 + 10.99 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "85.99 is rank 1 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-002",
+      "filename": "resume_C-002.docx",
+      "rank": 2,
+      "score": {
+        "required_skills": 45.0,
+        "preferred_skills": 6.0,
+        "semantic_relevance": 10.99,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 76.99,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.4198,
+          "avg_normalized_similarity": 0.4396,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.25,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "Bachelor of Engineering in Artificial Intelligence and Data Science",
+              "similarity": 0.6755
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Bachelor of Engineering in Artificial Intelligence and Data Science",
+              "similarity": 0.4558
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Implemented supervised learning models with sklearn and neural networks in torch.",
+              "similarity": 0.4498
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Implemented supervised learning models with sklearn and neural networks in torch.",
+              "similarity": 0.4304
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Bachelor of Engineering in Artificial Intelligence and Data Science",
+              "similarity": 0.3861
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-002",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Implemented supervised learning models with sklearn and neural networks in torch.",
+          "section": "experience",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.3803,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "supervised learning"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Implemented supervised learning models with sklearn and neural networks in torch.",
+          "section": "experience",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.4243,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "sklearn"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Implemented supervised learning models with sklearn and neural networks in torch.",
+          "section": "experience",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.416,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "torch"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Git, FastAPI, MLflow",
+          "section": "skills",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.5071,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Built PostgreSQL data pipelines and automated model evaluation with cross-validation.",
+          "section": "experience",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.3061,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "PostgreSQL"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Git, FastAPI, MLflow",
+          "section": "skills",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.4721,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Git, FastAPI, MLflow",
+          "section": "skills",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.4732,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "FastAPI"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.3027,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Git, FastAPI, MLflow",
+          "section": "skills",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.5638,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "MLflow"
+        },
+        {
+          "candidate_id": "C-002",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Natural language processing ticket router using Hugging Face transformers.",
+          "section": "projects",
+          "source": "resume_C-002.docx",
+          "semantic_similarity": 0.4237,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "Natural language processing"
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 464,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.25,
+      "education_found": [
+        "Bachelor of Engineering in Artificial Intelligence and Data Science"
+      ],
+      "extracted_skills": [
+        "Machine Learning",
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git",
+        "FastAPI",
+        "MLflow",
+        "NLP"
+      ],
+      "sections": {
+        "summary": [
+          "[C-002]",
+          "[EMAIL]"
+        ],
+        "experience": [
+          "Junior Data Scientist, FinPulse (Jun 2024 - Aug 2025)",
+          "Implemented supervised learning models with sklearn and neural networks in torch.",
+          "Built PostgreSQL data pipelines and automated model evaluation with cross-validation."
+        ],
+        "projects": [
+          "Natural language processing ticket router using Hugging Face transformers."
+        ],
+        "skills": [
+          "Python, Git, FastAPI, MLflow"
+        ],
+        "education": [
+          "Bachelor of Engineering in Artificial Intelligence and Data Science"
+        ]
+      },
+      "explanation_summary": "Demonstrated Machine Learning, Scikit-learn, PyTorch. Python, Git listed only.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-002.docx"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "464 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "8 passages across summary, experience, projects, skills, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.42"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "5 demonstrated, 4 listed, 0 related, 1 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "45 + 6 + 10.99 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "76.99 is rank 2 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-008",
+      "filename": "resume_C-008.docx",
+      "rank": 3,
+      "score": {
+        "required_skills": 50.0,
+        "preferred_skills": 2.5,
+        "semantic_relevance": 12.89,
+        "experience": 10.0,
+        "education": 0.0,
+        "total": 75.39,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.4578,
+          "avg_normalized_similarity": 0.5157,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.5,
+          "required_experience_years": 1.0,
+          "education_met": false,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Required Skills:",
+              "resume_passage": "Skill | Context",
+              "similarity": 0.6054
+            },
+            {
+              "jd_passage": "Preferred Skills:",
+              "resume_passage": "Skill | Context",
+              "similarity": 0.5782
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+              "similarity": 0.5593
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+              "similarity": 0.5039
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Junior ML Developer, ByteWave (Jan 2024 - Jun 2025)",
+              "similarity": 0.3794
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-008",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "Junior ML Developer, ByteWave (Jan 2024 - Jun 2025)",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.393,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "ML"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.5305,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Scikit-learn"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.5069,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "PyTorch"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.474,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "SQL & Git | Daily production workflow",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.3339,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "SQL & Git | Daily production workflow",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.6097,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "FastAPI | Model serving API",
+          "section": "experience",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.6543,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "FastAPI"
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.2631,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.5312,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-008",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-008.docx",
+          "semantic_similarity": 0.3156,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 220,
+      "warnings": [
+        "No formal education degree statement found in extracted text."
+      ],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.5,
+      "education_found": [],
+      "extracted_skills": [
+        "Machine Learning",
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git",
+        "FastAPI"
+      ],
+      "sections": {
+        "summary": [
+          "[C-008]"
+        ],
+        "experience": [
+          "Junior ML Developer, ByteWave (Jan 2024 - Jun 2025)",
+          "Developed Python ML pipelines with Scikit-learn and PyTorch.",
+          "Skill | Context",
+          "SQL & Git | Daily production workflow",
+          "FastAPI | Model serving API"
+        ]
+      },
+      "explanation_summary": "Demonstrated Machine Learning, Scikit-learn, PyTorch.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-008.docx"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "220 chars read (1 warnings)"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "6 passages across summary, experience"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.46"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "7 demonstrated, 0 listed, 0 related, 3 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "50 + 2.5 + 12.89 + 10 + 0"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "75.39 is rank 3 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": true,
+      "reviewed": false,
+      "review_reasons": [
+        "No formal education degree statement found in extracted text."
+      ]
+    },
+    {
+      "candidate_id": "C-007",
+      "filename": "resume_C-007.txt",
+      "rank": 4,
+      "score": {
+        "required_skills": 41.67,
+        "preferred_skills": 2.5,
+        "semantic_relevance": 10.19,
+        "experience": 0.0,
+        "education": 5.0,
+        "total": 59.36,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.4038,
+          "avg_normalized_similarity": 0.4075,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": null,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.Tech in Computer Science",
+              "similarity": 0.5992
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
+              "similarity": 0.5503
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
+              "similarity": 0.4051
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "B.Tech in Computer Science",
+              "similarity": 0.3616
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Built Python ETL jobs and Scikit-learn regression models.",
+              "similarity": 0.3199
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-007",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.3846,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built Python ETL jobs and Scikit-learn regression models.",
+          "section": "experience",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.6175,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Scikit-learn"
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Sentiment analysis NLP notebook using PyTorch.",
+          "section": "projects",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.53,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "PyTorch"
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built Python ETL jobs and Scikit-learn regression models.",
+          "section": "experience",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.5775,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Queried SQL databases and tracked code with Git.",
+          "section": "experience",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.4253,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Queried SQL databases and tracked code with Git.",
+          "section": "experience",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.609,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.1481,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.179,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.333,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-007",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Sentiment analysis NLP notebook using PyTorch.",
+          "section": "projects",
+          "source": "resume_C-007.txt",
+          "semantic_similarity": 0.5335,
+          "credit": 1.0,
+          "max_points": 2.5,
+          "earned_points": 2.5,
+          "warning": null,
+          "matched_term": "NLP"
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 266,
+      "warnings": [
+        "Experience section found, but employment dates or durations are missing."
+      ],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": null,
+      "education_found": [
+        "B.Tech in Computer Science"
+      ],
+      "extracted_skills": [
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git",
+        "NLP"
+      ],
+      "sections": {
+        "summary": [
+          "[C-007]"
+        ],
+        "experience": [
+          "Data Analyst, RetailMetrics",
+          "- Built Python ETL jobs and Scikit-learn regression models.",
+          "- Queried SQL databases and tracked code with Git."
+        ],
+        "projects": [
+          "- Sentiment analysis NLP notebook using PyTorch."
+        ],
+        "education": [
+          "B.Tech in Computer Science"
+        ]
+      },
+      "explanation_summary": "Demonstrated Scikit-learn, PyTorch, Python. Missing Machine Learning.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-007.txt"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "266 chars read (1 warnings)"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "6 passages across summary, experience, projects, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.40"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "6 demonstrated, 0 listed, 0 related, 4 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "41.67 + 2.5 + 10.19 + 0 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "59.36 is rank 4 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": true,
+      "reviewed": false,
+      "review_reasons": [
+        "Experience section found, but employment dates or durations are missing."
+      ]
+    },
+    {
+      "candidate_id": "C-003",
+      "filename": "resume_C-003.pdf",
+      "rank": 5,
+      "score": {
+        "required_skills": 34.17,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 8.67,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 57.84,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.3735,
+          "avg_normalized_similarity": 0.3469,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.0,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+              "similarity": 0.5529
+            },
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.Sc in Computer Science",
+              "similarity": 0.5362
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Software Intern, CloudGrid (Jan 2025 - Dec 2025)",
+              "similarity": 0.3661
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "B.Sc in Computer Science",
+              "similarity": 0.3467
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+              "similarity": 0.3323
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-003",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.323,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+          "section": "experience",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.5687,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Scikit-learn"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, SQL, Git, PyTorch",
+          "section": "skills",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.5575,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "PyTorch"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+          "section": "experience",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.5896,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, SQL, Git, PyTorch",
+          "section": "skills",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.3844,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, SQL, Git, PyTorch",
+          "section": "skills",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.4734,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.1985,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "related",
+          "match_type": "related",
+          "evidence": "Containerised staging services with Podman.",
+          "section": "experience",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.5552,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": "Podman"
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.3597,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-003",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-003.pdf",
+          "semantic_similarity": 0.2221,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 284,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.0,
+      "education_found": [
+        "B.Sc in Computer Science"
+      ],
+      "extracted_skills": [
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "sections": {
+        "summary": [
+          "[C-003]",
+          "[EMAIL]"
+        ],
+        "experience": [
+          "Software Intern, CloudGrid (Jan 2025 - Dec 2025)",
+          "- Built Python data cleaning scripts and trained Scikit-learn classifiers.",
+          "- Containerised staging services with Podman."
+        ],
+        "skills": [
+          "Python, SQL, Git, PyTorch"
+        ],
+        "education": [
+          "B.Sc in Computer Science"
+        ]
+      },
+      "explanation_summary": "Demonstrated Scikit-learn, Python. PyTorch, SQL listed only. Missing Machine Learning.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-003.pdf"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "284 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "7 passages across summary, experience, skills, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.37"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "2 demonstrated, 3 listed, 1 related, 4 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "34.17 + 0 + 8.67 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "57.84 is rank 5 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-004",
+      "filename": "resume_C-004.txt",
+      "rank": 6,
+      "score": {
+        "required_skills": 35.0,
+        "preferred_skills": 7.0,
+        "semantic_relevance": 9.58,
+        "experience": 0.0,
+        "education": 5.0,
+        "total": 56.58,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.3916,
+          "avg_normalized_similarity": 0.3833,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": null,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+              "similarity": 0.4956
+            },
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.Tech in Information Technology",
+              "similarity": 0.4874
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+              "similarity": 0.4148
+            },
+            {
+              "jd_passage": "Required Skills:",
+              "resume_passage": "Passionate fresher looking for opportunities.",
+              "similarity": 0.3513
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+              "similarity": 0.3381
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-004",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.4146,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Machine Learning"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.5825,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Scikit-learn"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.4361,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "PyTorch"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.5774,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.3555,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.2838,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.3236,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "FastAPI"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.3008,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "Docker"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.4592,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "MLflow"
+        },
+        {
+          "candidate_id": "C-004",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis",
+          "section": "skills",
+          "source": "resume_C-004.txt",
+          "semantic_similarity": 0.378,
+          "credit": 0.7,
+          "max_points": 2.5,
+          "earned_points": 1.75,
+          "warning": null,
+          "matched_term": "NLP"
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 248,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": null,
+      "education_found": [
+        "B.Tech in Information Technology"
+      ],
+      "extracted_skills": [
+        "Machine Learning",
+        "Scikit-learn",
+        "PyTorch",
+        "Python",
+        "SQL",
+        "Git",
+        "FastAPI",
+        "Docker",
+        "MLflow",
+        "NLP"
+      ],
+      "sections": {
+        "summary": [
+          "[C-004]",
+          "[EMAIL]",
+          "Passionate fresher looking for opportunities."
+        ],
+        "skills": [
+          "Python, Machine Learning, Scikit-learn, PyTorch, SQL, Git, FastAPI, Docker, NLP, MLflow, AWS, Redis"
+        ],
+        "education": [
+          "B.Tech in Information Technology"
+        ]
+      },
+      "explanation_summary": "Machine Learning, Scikit-learn listed only.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-004.txt"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "248 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "5 passages across summary, skills, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.39"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "0 demonstrated, 10 listed, 0 related, 0 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "35 + 7 + 9.58 + 0 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "56.58 is rank 6 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-006",
+      "filename": "resume_C-006.docx",
+      "rank": 7,
+      "score": {
+        "required_skills": 25.83,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 11.06,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 51.89,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.4237,
+          "avg_normalized_similarity": 0.4426,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.08,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "Bachelor's degree in Data Science",
+              "similarity": 0.7169
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Bachelor's degree in Data Science",
+              "similarity": 0.4939
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "ML Intern, VisionWorks (Jul 2024 - Jul 2025)",
+              "similarity": 0.481
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Trained image classifiers using TensorFlow and Keras.",
+              "similarity": 0.4338
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Trained image classifiers using TensorFlow and Keras.",
+              "similarity": 0.3591
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-006",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "alias",
+          "evidence": "ML Intern, VisionWorks (Jul 2024 - Jul 2025)",
+          "section": "experience",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.3998,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "ML"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.4171,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "related",
+          "match_type": "related",
+          "evidence": "Trained image classifiers using TensorFlow and Keras.",
+          "section": "experience",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.361,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": "TensorFlow"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, SQL, Git",
+          "section": "skills",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.6258,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, SQL, Git",
+          "section": "skills",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.4789,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "Python, Machine Learning, SQL, Git",
+          "section": "skills",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.5928,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "related",
+          "match_type": "related",
+          "evidence": "Served predictions via Flask REST APIs.",
+          "section": "experience",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.2201,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": "Flask"
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.2336,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.4527,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-006",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-006.docx",
+          "semantic_similarity": 0.2634,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 246,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.08,
+      "education_found": [
+        "Bachelor's degree in Data Science"
+      ],
+      "extracted_skills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "sections": {
+        "summary": [
+          "[C-006]"
+        ],
+        "experience": [
+          "ML Intern, VisionWorks (Jul 2024 - Jul 2025)",
+          "Trained image classifiers using TensorFlow and Keras.",
+          "Served predictions via Flask REST APIs."
+        ],
+        "skills": [
+          "Python, Machine Learning, SQL, Git"
+        ],
+        "education": [
+          "Bachelor's degree in Data Science"
+        ]
+      },
+      "explanation_summary": "Demonstrated Machine Learning. Python, SQL listed only. TensorFlow (related to PyTorch). Missing Scikit-learn.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-006.docx"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "246 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "6 passages across summary, experience, skills, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.42"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "1 demonstrated, 3 listed, 2 related, 4 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "25.83 + 0 + 11.06 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "51.89 is rank 7 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-005",
+      "filename": "resume_C-005.txt",
+      "rank": 8,
+      "score": {
+        "required_skills": 20.0,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 8.25,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 43.25,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.365,
+          "avg_normalized_similarity": 0.3299,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 1.08,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.E. in Computer Science",
+              "similarity": 0.5507
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
+              "similarity": 0.4947
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
+              "similarity": 0.4123
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "B.E. in Computer Science",
+              "similarity": 0.3167
+            },
+            {
+              "jd_passage": "Required Skills:",
+              "resume_passage": "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
+              "similarity": 0.2945
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-005",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.3026,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.3389,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.6178,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "JavaScript, SQL, Git, Python",
+          "section": "skills",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.5169,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "demonstrated",
+          "match_type": "exact",
+          "evidence": "Wrote SQL queries for reporting dashboards.",
+          "section": "experience",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.4791,
+          "credit": 1.0,
+          "max_points": 8.33,
+          "earned_points": 8.33,
+          "warning": null,
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "listed",
+          "match_type": "exact",
+          "evidence": "JavaScript, SQL, Git, Python",
+          "section": "skills",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.5356,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": null,
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.2716,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.6802,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.3103,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-005",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-005.txt",
+          "semantic_similarity": 0.2351,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 306,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 1.08,
+      "education_found": [
+        "B.E. in Computer Science"
+      ],
+      "extracted_skills": [
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "sections": {
+        "summary": [
+          "[C-005]"
+        ],
+        "experience": [
+          "Backend Developer Intern, WebCraft (Mar 2024 - Mar 2025)",
+          "- Built web frontends using JavaScript and Node.js.",
+          "- Wrote SQL queries for reporting dashboards.",
+          "- Note: No experience with Docker or PyTorch yet."
+        ],
+        "skills": [
+          "JavaScript, SQL, Git, Python"
+        ],
+        "education": [
+          "B.E. in Computer Science"
+        ]
+      },
+      "explanation_summary": "Demonstrated SQL. Python, Git listed only. Missing Machine Learning, Scikit-learn.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-005.txt"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "306 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "7 passages across summary, experience, skills, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.36"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "1 demonstrated, 2 listed, 0 related, 7 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "20 + 0 + 8.25 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "43.25 is rank 8 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-010",
+      "filename": "resume_C-010.pdf",
+      "rank": 9,
+      "score": {
+        "required_skills": 23.33,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 8.79,
+        "experience": 0.0,
+        "education": 5.0,
+        "total": 37.12,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.3757,
+          "avg_normalized_similarity": 0.3514,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": null,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "models",
+              "similarity": 0.5317
+            },
+            {
+              "jd_passage": "Scikit-learn",
+              "resume_passage": "Python",
+              "similarity": 0.4557
+            },
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "B.Tech",
+              "similarity": 0.4226
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Intern",
+              "similarity": 0.3376
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Intern",
+              "similarity": 0.3364
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-010",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "unreliable",
+          "match_type": "alias",
+          "evidence": "ML",
+          "section": "skills",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.3757,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": "ML"
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.348,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.3264,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "unreliable",
+          "match_type": "exact",
+          "evidence": "Python",
+          "section": "skills",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.7871,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": "Python"
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "unreliable",
+          "match_type": "exact",
+          "evidence": "SQL",
+          "section": "skills",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.7682,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": "SQL"
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "unreliable",
+          "match_type": "exact",
+          "evidence": "Git",
+          "section": "skills",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.8099,
+          "credit": 0.7,
+          "max_points": 8.33,
+          "earned_points": 5.83,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": "Git"
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.2042,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.2341,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.4409,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-010",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-010.pdf",
+          "semantic_similarity": 0.2696,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": "Extraction layout warning: verify passage in original file.",
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "partial",
+      "char_count": 91,
+      "warnings": [
+        "Multi-column or fragmented layout detected: text order may be unreliable.",
+        "Experience section found, but employment dates or durations are missing."
+      ],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": null,
+      "education_found": [
+        "B.Tech"
+      ],
+      "extracted_skills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "Git"
+      ],
+      "sections": {
+        "summary": [
+          "[C-010]",
+          "Gupta"
+        ],
+        "skills": [
+          "Python",
+          "SQL",
+          "Git",
+          "ML"
+        ],
+        "experience": [
+          "Intern",
+          "2024",
+          "Built",
+          "models"
+        ],
+        "education": [
+          "B.Tech",
+          "CS"
+        ]
+      },
+      "explanation_summary": "Missing Scikit-learn, PyTorch. Layout warning: human review advised.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-010.pdf"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "91 chars read (2 warnings)"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "12 passages across summary, skills, experience, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.38"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "0 demonstrated, 0 listed, 0 related, 6 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "23.33 + 0 + 8.79 + 0 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "37.12 is rank 9 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": true,
+      "reviewed": false,
+      "review_reasons": [
+        "Multi-column or fragmented layout detected: text order may be unreliable.",
+        "Experience section found, but employment dates or durations are missing."
+      ]
+    },
+    {
+      "candidate_id": "C-009",
+      "filename": "resume_C-009.txt",
+      "rank": 10,
+      "score": {
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 3.53,
+        "experience": 10.0,
+        "education": 5.0,
+        "total": 18.53,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.2571,
+          "avg_normalized_similarity": 0.1414,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": 2.0,
+          "required_experience_years": 1.0,
+          "education_met": true,
+          "top_semantic_matches": [
+            {
+              "jd_passage": "Bachelor's degree in Computer Science, Data Science, AI, or a related quantitative field.",
+              "resume_passage": "Bachelor of Business Administration",
+              "similarity": 0.5259
+            },
+            {
+              "jd_passage": "At least 1 year of relevant machine learning, data science, or software engineering experience (including internships or applied ML projects).",
+              "resume_passage": "Bachelor of Business Administration",
+              "similarity": 0.2972
+            },
+            {
+              "jd_passage": "We are hiring a Junior ML Engineer to build, evaluate, and deploy practical machine learning pipelines and backend services.",
+              "resume_passage": "Digital Marketing Executive, BrandSpark (Jan 2023 - Dec 2024)",
+              "similarity": 0.2685
+            },
+            {
+              "jd_passage": "Required Skills:",
+              "resume_passage": "Coordinated with design teams for product launches.",
+              "similarity": 0.2032
+            },
+            {
+              "jd_passage": "Machine Learning",
+              "resume_passage": "Digital Marketing Executive, BrandSpark (Jan 2023 - Dec 2024)",
+              "similarity": 0.198
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "candidate_id": "C-009",
+          "req_id": "R1",
+          "requirement": "Machine Learning",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1672,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "R2",
+          "requirement": "Scikit-learn",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1475,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "R3",
+          "requirement": "PyTorch",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.0613,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "R4",
+          "requirement": "Python",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1422,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "R5",
+          "requirement": "SQL",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.2307,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "R6",
+          "requirement": "Git",
+          "category": "required",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1687,
+          "credit": 0.0,
+          "max_points": 8.33,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "P1",
+          "requirement": "FastAPI",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1126,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "P2",
+          "requirement": "Docker",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1138,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "P3",
+          "requirement": "MLflow",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.1562,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        },
+        {
+          "candidate_id": "C-009",
+          "req_id": "P4",
+          "requirement": "NLP",
+          "category": "preferred",
+          "status": "not_found",
+          "match_type": "none",
+          "evidence": "No supporting evidence found in extracted text.",
+          "section": "none",
+          "source": "resume_C-009.txt",
+          "semantic_similarity": 0.2066,
+          "credit": 0.0,
+          "max_points": 2.5,
+          "earned_points": 0.0,
+          "warning": null,
+          "matched_term": null
+        }
+      ],
+      "extraction_status": "success",
+      "char_count": 269,
+      "warnings": [],
+      "error": null,
+      "stopped_at": null,
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "done",
+        "extract": "done",
+        "match": "done",
+        "score": "done",
+        "rank": "done"
+      },
+      "documented_experience_years": 2.0,
+      "education_found": [
+        "Bachelor of Business Administration"
+      ],
+      "extracted_skills": [],
+      "sections": {
+        "summary": [
+          "[C-009]"
+        ],
+        "experience": [
+          "Digital Marketing Executive, BrandSpark (Jan 2023 - Dec 2024)",
+          "- Managed social media campaigns, SEO content, and Google Analytics reporting.",
+          "- Coordinated with design teams for product launches."
+        ],
+        "education": [
+          "Bachelor of Business Administration"
+        ]
+      },
+      "explanation_summary": "Missing Machine Learning, Scikit-learn.",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-009.txt"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "269 chars read with no warnings"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "5 passages across summary, experience, education"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.26"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "0 demonstrated, 0 listed, 0 related, 10 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "0 + 0 + 3.53 + 10 + 5"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "18.53 is rank 10 of 10 scored"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": false,
+      "reviewed": false,
+      "review_reasons": []
+    },
+    {
+      "candidate_id": "C-011",
+      "filename": "resume_C-011.pdf",
+      "rank": null,
+      "score": {
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "total": 0.0,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.0,
+          "avg_normalized_similarity": 0.0,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": null,
+          "required_experience_years": 1.0,
+          "education_met": false,
+          "top_semantic_matches": []
+        }
+      },
+      "evidence": [],
+      "extraction_status": "failed",
+      "char_count": 0,
+      "warnings": [
+        "Scanned PDF or image-only document: no selectable text found."
+      ],
+      "error": "Scanned image: no selectable text",
+      "stopped_at": "Parse",
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "failed",
+        "extract": "pending",
+        "match": "pending",
+        "score": "pending",
+        "rank": "pending"
+      },
+      "documented_experience_years": null,
+      "education_found": [],
+      "extracted_skills": [],
+      "sections": {},
+      "explanation_summary": "Not scored: Scanned image: no selectable text",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-011.pdf"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "0 chars read (1 warnings)"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "0 passages across none"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.00"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "0 demonstrated, 0 listed, 0 related, 0 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "0 + 0 + 0 + 0 + 0"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "Not ranked due to extraction failure"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": true,
+      "reviewed": false,
+      "review_reasons": [
+        "Scanned PDF or image-only document: no selectable text found."
+      ]
+    },
+    {
+      "candidate_id": "C-012",
+      "filename": "resume_C-012.docx",
+      "rank": null,
+      "score": {
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "semantic_relevance": 0.0,
+        "experience": 0.0,
+        "education": 0.0,
+        "total": 0.0,
+        "weights": {
+          "required_skills": 50.0,
+          "preferred_skills": 10.0,
+          "semantic_relevance": 25.0,
+          "experience": 10.0,
+          "education": 5.0
+        },
+        "details": {
+          "avg_raw_cosine_similarity": 0.0,
+          "avg_normalized_similarity": 0.0,
+          "semantic_floor": 0.2,
+          "semantic_span": 0.5,
+          "documented_experience_years": null,
+          "required_experience_years": 1.0,
+          "education_met": false,
+          "top_semantic_matches": []
+        }
+      },
+      "evidence": [],
+      "extraction_status": "failed",
+      "char_count": 0,
+      "warnings": [
+        "DOCX could not be opened: Package not found at 'data\\sample_resumes\\resume_C-012.docx'"
+      ],
+      "error": "Damaged or invalid DOCX package: Package not found at 'data\\sample_resumes\\resume_C-012.docx'",
+      "stopped_at": "Parse",
+      "pipeline_steps": {
+        "upload": "done",
+        "parse": "failed",
+        "extract": "pending",
+        "match": "pending",
+        "score": "pending",
+        "rank": "pending"
+      },
+      "documented_experience_years": null,
+      "education_found": [],
+      "extracted_skills": [],
+      "sections": {},
+      "explanation_summary": "Not scored: Damaged or invalid DOCX package: Package not found at 'data\\sample_resumes\\resume_C-012.docx'",
+      "screening_trace": [
+        {
+          "step": "1",
+          "title": "Input",
+          "detail": "1 job description, resume_C-012.docx"
+        },
+        {
+          "step": "2",
+          "title": "Text extracted",
+          "detail": "0 chars read (1 warnings)"
+        },
+        {
+          "step": "3",
+          "title": "Requirements",
+          "detail": "6 required, 4 preferred, experience & education"
+        },
+        {
+          "step": "4",
+          "title": "Passages considered",
+          "detail": "0 passages across none"
+        },
+        {
+          "step": "5",
+          "title": "Semantic similarity",
+          "detail": "Mean best-passage cosine similarity: 0.00"
+        },
+        {
+          "step": "6",
+          "title": "Matching",
+          "detail": "0 demonstrated, 0 listed, 0 related, 0 not found"
+        },
+        {
+          "step": "7",
+          "title": "Component scores",
+          "detail": "0 + 0 + 0 + 0 + 0"
+        },
+        {
+          "step": "8",
+          "title": "Ranking",
+          "detail": "Not ranked due to extraction failure"
+        },
+        {
+          "step": "9",
+          "title": "Limitations",
+          "detail": "Relevance score only; skill credit does not measure depth. Human review required."
+        }
+      ],
+      "needs_review": true,
+      "reviewed": false,
+      "review_reasons": [
+        "DOCX could not be opened: Package not found at 'data\\sample_resumes\\resume_C-012.docx'"
+      ]
+    }
+  ]
+}

@@ -22,7 +22,10 @@ export const ResumesScreen: React.FC<Props> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [drag, setDrag] = useState(false)
-  const { audit, candidates } = state
+  const { audit, candidates, staged_files } = state
+
+  const screenedNames = new Set(candidates.map((c) => c.filename))
+  const pendingStaged = staged_files.filter((f) => !screenedNames.has(f.name))
 
   return (
     <div>
@@ -80,9 +83,21 @@ export const ResumesScreen: React.FC<Props> = ({
           multiple
           accept=".pdf,.docx,.txt"
           style={{ display: 'none' }}
-          onChange={(e) => e.target.files && onUploadFiles(e.target.files)}
+          onChange={(e) => {
+            if (e.target.files && e.target.files.length > 0) {
+              onUploadFiles(e.target.files)
+              e.target.value = ''
+            }
+          }}
         />
       </div>
+
+      {pendingStaged.length > 0 && (
+        <div className="info-banner">
+          {pendingStaged.length} newly uploaded file(s) staged and ready — click{' '}
+          <strong>Run screening</strong> to parse and score them.
+        </div>
+      )}
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         <table className="table">
@@ -95,6 +110,34 @@ export const ResumesScreen: React.FC<Props> = ({
             </tr>
           </thead>
           <tbody>
+            {pendingStaged.map((f) => (
+              <tr key={`staged-${f.name}`}>
+                <td className="mono" style={{ fontSize: 12.5 }}>
+                  {f.name}
+                </td>
+                <td>
+                  <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
+                    {STEPS.map((st, idx) => (
+                      <span
+                        key={st}
+                        title={idx === 0 ? 'upload: done' : `${st}: pending`}
+                        style={{
+                          width: 9,
+                          height: 9,
+                          borderRadius: '50%',
+                          background: idx === 0 ? 'var(--gold)' : '#2C2C35',
+                          display: 'inline-block',
+                        }}
+                      />
+                    ))}
+                  </div>
+                </td>
+                <td style={{ color: 'var(--blue)', fontWeight: 500 }}>Staged</td>
+                <td style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>
+                  Ready — click Run screening
+                </td>
+              </tr>
+            ))}
             {candidates.map((c) => {
               const resultLabel =
                 c.extraction_status === 'failed'

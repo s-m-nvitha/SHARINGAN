@@ -117,7 +117,12 @@ export const WorkspaceScreen: React.FC<Props> = ({
               multiple
               accept=".pdf,.docx,.txt"
               style={{ display: 'none' }}
-              onChange={(e) => e.target.files && onUploadFiles(e.target.files)}
+              onChange={(e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                  onUploadFiles(e.target.files)
+                  e.target.value = ''
+                }
+              }}
             />
           </div>
         </div>

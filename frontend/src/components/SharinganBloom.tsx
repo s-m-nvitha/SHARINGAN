@@ -112,10 +112,13 @@ export const SharinganBloom: React.FC<Props> = ({
           ? 'rgba(242, 125, 59, 0.45)'
           : 'rgba(245, 176, 65, 0.78)'
 
-        // Label coordinates around the perimeter
+        // Label coordinates around the perimeter with radial alignment so side labels never overlap petals
         const rad = (angleDeg * Math.PI) / 180
-        const lx = cx + Math.cos(rad) * 156
-        const ly = cy + Math.sin(rad) * 156
+        const cos = Math.cos(rad)
+        const labelRadius = Math.abs(cos) > 0.5 ? 148 : 158
+        const lx = cx + cos * labelRadius
+        const ly = cy + Math.sin(rad) * labelRadius
+        const labelAnchor = cos > 0.5 ? 'start' : cos < -0.5 ? 'end' : 'middle'
 
         return (
           <g key={petal.id}>
@@ -180,7 +183,7 @@ export const SharinganBloom: React.FC<Props> = ({
                 fontWeight={isSelected ? 600 : 500}
                 fontFamily="Inter, sans-serif"
                 letterSpacing="0.08em"
-                textAnchor="middle"
+                textAnchor={labelAnchor}
                 dominantBaseline="middle"
                 style={{ cursor: onSelectPetal ? 'pointer' : 'default', userSelect: 'none' }}
                 onClick={() => onSelectPetal?.(petal)}

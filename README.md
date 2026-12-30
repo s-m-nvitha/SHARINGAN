@@ -27,13 +27,6 @@ Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
 
 ---
 
-## Detailed Demo Video
-
-Watch the complete walkthrough of SHARINGAN, demonstrating the resume screening workflow, candidate ranking, explainable scoring, evidence review, and export functionality.
-
-[▶ Watch SHARINGAN – Detailed Demo](https://youtu.be/0aB7eWsWfUY)
----
-
 ## 2. End-to-End Architecture & Workflow
 
 ![SHARINGAN End-to-End System Workflow](docs/architecture_workflow.jpg)
@@ -324,3 +317,11 @@ All **51 tests** across `6` modular test files pass, covering ONNX/384-d embeddi
 
 - **Current limitations:** No OCR for image-only/scanned PDFs; heuristic section segmentation can be confused by complex multi-column layouts; skill credit does not measure depth/seniority; PII redaction is heuristic.
 - **Future improvements:** Optional local OCR (`pytesseract`) for scanned PDFs, configurable skill taxonomy editor in the UI, and optional local LLM integration for custom JD structuring with strict source-text validation.
+
+---
+
+## Detailed Demo Video
+
+Watch the complete walkthrough of SHARINGAN, demonstrating the resume screening workflow, candidate ranking, explainable scoring, evidence review, and export functionality.
+
+[▶ Watch SHARINGAN – Detailed Demo](https://youtu.be/0aB7eWsWfUY)

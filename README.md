@@ -129,7 +129,7 @@ Traditional resume screening suffers from time-consuming manual review, brittle 
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Core Language** | Python 3.11+ (tested on 3.14.5) | Pipeline orchestration, extraction, scoring, CLI |
+| **Core Language** | Python 3.10+ (tested on 3.14.5) | Pipeline orchestration, extraction, scoring, CLI |
 | **Document Parsing** | PyMuPDF (`pymupdf`), `python-docx` | Text extraction from PDF, DOCX paragraphs/tables, TXT |
 | **NLP Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` | 384-d local sentence/passage semantic embeddings |
 | **ONNX Fallback** | `onnxruntime`, `tokenizers`, `huggingface-hub` | Microsoft-signed ONNX inference when PyTorch DLLs are restricted |

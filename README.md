@@ -27,6 +27,23 @@ Selected Agent: **Category 1 — Resume Screening Agent (Intermediate)**
 
 ---
 
+## Quick Start — Run SHARINGAN in One Step
+
+```powershell
+git clone https://github.com/s-m-nvitha/SHARINGAN.git
+cd SHARINGAN
+.\run.bat
+```
+
+The application starts and opens automatically at **`http://127.0.0.1:8000`**.
+
+`run.bat` automates creating the `.venv` virtual environment, installing Python dependencies from `requirements.txt`, building the React frontend bundle (if `frontend/dist/index.html` is not present), and launching the server.
+
+- **First run:** An internet connection is required on the first run to download the `sentence-transformers/all-MiniLM-L6-v2` NLP model.
+- **No paid API key is required:** Everything runs 100% locally.
+
+---
+
 ## 2. End-to-End Architecture & Workflow
 
 ![SHARINGAN End-to-End System Workflow](docs/architecture_workflow.jpg)

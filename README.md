@@ -333,6 +333,8 @@ All **51 tests** across `6` modular test files pass, covering ONNX/384-d embeddi
 ## 12. Limitations & Future Improvements
 
 - **Current limitations:** No OCR for image-only/scanned PDFs; heuristic section segmentation can be confused by complex multi-column layouts; skill credit does not measure depth/seniority; PII redaction is heuristic.
+- **Keyword-stuffing tradeoff:** Listed-only skills receive reduced credit (0.7), but accumulating many listed skills can still produce a higher score than candidates with stronger documented experience. In the sample run, C-004 scores 56.65, above C-006 (51.42) and C-005 (44.39), despite receiving 0 experience points.
+- **Skill vocabulary limitations:** Matching depends partly on the configured skill taxonomy and known aliases. Unrecognized terminology or substantially different descriptions may not receive full skill credit, even when the candidate has relevant experience.
 - **Future improvements:** Optional local OCR (`pytesseract`) for scanned PDFs, configurable skill taxonomy editor in the UI, and optional local LLM integration for custom JD structuring with strict source-text validation.
 
 ---
